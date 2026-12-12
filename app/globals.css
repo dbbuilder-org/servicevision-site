@@ -32,8 +32,9 @@
   --color-muted: #6b7280;
   --color-subtle: #1a1a1a;
 
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-heading: var(--font-lato), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Custom animations */
   --animate-fade-in: fade-in 0.6s ease-out forwards;
@@ -48,6 +49,12 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
 }
 
 /* IMPORTANT: Remove smooth scrolling to prevent auto-scroll issues */
