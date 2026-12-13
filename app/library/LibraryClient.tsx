@@ -64,7 +64,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-[#0a0a0a] border border-[#333] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2 bg-[#0a0a0a] border border-[#333] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-accent-500"
               />
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -74,7 +74,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     selectedCategory === category
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-accent-600 text-white"
                       : "bg-[#1a1a1a] text-gray-400 hover:bg-[#222]"
                   }`}
                 >
@@ -86,15 +86,15 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
         </div>
 
         {/* Featured Article */}
-        <div className="bg-gradient-to-br from-emerald-500/10 to-purple-500/10 border border-emerald-500/20 rounded-xl p-6 mb-8">
-          <span className="text-xs font-medium text-emerald-400 uppercase tracking-wider">Featured</span>
+        <div className="bg-gradient-to-br from-accent-500/10 to-steel-500/10 border border-accent-500/20 rounded-xl p-6 mb-8">
+          <span className="text-xs font-medium text-accent-400 uppercase tracking-wider">Featured</span>
           <h2 className="text-2xl font-bold text-white mt-2 mb-3">What 40 Years of Computing Taught Us</h2>
           <p className="text-gray-400 mb-4">
             From mainframes to AI agents: the pattern of technological evolution that shaped ServiceVision.
           </p>
           <Link
             href="/blog/what-40-years-of-computing-taught-us"
-            className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium"
+            className="inline-flex items-center gap-2 text-accent-400 hover:text-accent-300 font-medium"
           >
             Read Article
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -114,14 +114,14 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
               <Link
                 key={article.id}
                 href={`/blog/${article.id}`}
-                className="group bg-[#111] border border-[#222] rounded-xl p-6 hover:border-emerald-500/30 transition-all"
+                className="group bg-[#111] border border-[#222] rounded-xl p-6 hover:border-accent-500/30 transition-all"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <span className="text-xs font-medium text-emerald-500 uppercase tracking-wider">
+                    <span className="text-xs font-medium text-accent-500 uppercase tracking-wider">
                       {article.category}
                     </span>
-                    <h3 className="text-lg font-semibold text-white mt-1 mb-2 group-hover:text-emerald-400 transition-colors">
+                    <h3 className="text-lg font-semibold text-white mt-1 mb-2 group-hover:text-accent-400 transition-colors">
                       {article.title}
                     </h3>
                     <p className="text-gray-400 text-sm mb-3">{article.excerpt}</p>
@@ -132,7 +132,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
                     </div>
                   </div>
                   <svg
-                    className="w-5 h-5 text-gray-600 group-hover:text-emerald-400 transition-colors shrink-0"
+                    className="w-5 h-5 text-gray-600 group-hover:text-accent-400 transition-colors shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -147,16 +147,16 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
         </div>
 
         {/* Free Tool Banner */}
-        <div className="mt-8 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-xl p-6">
+        <div className="mt-8 bg-gradient-to-r from-steel-500/10 to-steel-500/10 border border-steel-500/20 rounded-xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <span className="text-xs font-medium text-indigo-400 uppercase tracking-wider">Free Tool</span>
+              <span className="text-xs font-medium text-steel-400 uppercase tracking-wider">Free Tool</span>
               <h3 className="text-xl font-bold text-white mt-1">Markdown Editor</h3>
               <p className="text-gray-400 text-sm mt-1">Visual-first markdown editing. No account required.</p>
             </div>
             <Link
               href="/md"
-              className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-steel-600 hover:bg-steel-500 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
             >
               Try Editor
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -172,7 +172,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
           <p className="text-gray-400 mb-6">Our team has 25 years of enterprise experience.</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
             Start a Conversation
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

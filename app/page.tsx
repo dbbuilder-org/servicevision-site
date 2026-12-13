@@ -468,8 +468,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-terminal-grid opacity-50" />
 
         {/* Subtle glow effects */}
-        <div className="absolute top-20 right-20 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[100px]" />
-        <div className="absolute bottom-20 left-20 w-[300px] h-[300px] bg-amber-500/5 rounded-full blur-[100px]" />
+        <div className="absolute top-20 right-20 w-[400px] h-[400px] bg-accent-500/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-20 left-20 w-[300px] h-[300px] bg-highlight-500/5 rounded-full blur-[100px]" />
 
         {/* Main content area - grows to fill space */}
         <div className="relative flex-1 flex items-center mx-auto max-w-7xl px-6 pt-24 pb-8 lg:px-8 w-full">
@@ -481,13 +481,13 @@ export default function Home() {
 
             {/* Parent attribution */}
             <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
-              <span className="text-emerald-400">&gt;</span> A division of the DBBuilder constellation by Vision Companies
+              <span className="text-accent-400">&gt;</span> A division of the DBBuilder constellation by Vision Companies
             </p>
 
             {/* Terminal Window - Shows rotating questions */}
             <div className="terminal-window animate-terminal-glow mb-4">
               <div className="terminal-header">
-                <span className="text-xs text-emerald-400 font-mono">SERVICEVISION</span>
+                <span className="text-xs text-accent-400 font-mono">SERVICEVISION</span>
                 <span className="text-xs text-gray-600 font-mono ml-auto">v1.0</span>
               </div>
 
@@ -496,7 +496,7 @@ export default function Home() {
                   <span className="phosphor-text text-xl sm:text-2xl lg:text-3xl font-bold font-mono shrink-0">&gt;</span>
                   <span className="phosphor-text text-xl sm:text-2xl lg:text-3xl font-bold font-mono break-words sm:whitespace-nowrap">
                     {displayedText}
-                    <span className={`inline-block w-2.5 sm:w-3 h-6 sm:h-7 bg-emerald-400 ml-1 ${showAnswers ? '' : 'animate-blink'}`} />
+                    <span className={`inline-block w-2.5 sm:w-3 h-6 sm:h-7 bg-accent-400 ml-1 ${showAnswers ? '' : 'animate-blink'}`} />
                   </span>
                 </div>
               </div>
@@ -541,11 +541,11 @@ export default function Home() {
                             isRightJustified ? "text-right" : "text-left"
                           }`}
                         >
-                          <span className={`${isComplete ? "text-amber-300" : "text-amber-400"}`}>
+                          <span className={`${isComplete ? "text-highlight-300" : "text-highlight-400"}`}>
                             {displayedLine}
                           </span>
                           {isCurrentLine && (
-                            <span className="inline-block w-2 h-4 bg-amber-400 ml-0.5 animate-pulse" />
+                            <span className="inline-block w-2 h-4 bg-highlight-400 ml-0.5 animate-pulse" />
                           )}
                         </div>
                       );
@@ -557,10 +557,10 @@ export default function Home() {
                     <div className="flex items-center justify-center gap-4 pt-4 mt-4 border-t border-[#333]">
                       <button
                         onClick={revealAndScrollQA}
-                        className="flex items-center gap-3 text-amber-400 hover:text-amber-300 text-sm font-mono cursor-pointer transition-colors group"
+                        className="flex items-center gap-3 text-highlight-400 hover:text-highlight-300 text-sm font-mono cursor-pointer transition-colors group"
                       >
                         <span className="text-lg animate-bounce">↓</span>
-                        <span className="border-b border-dashed border-amber-400/50 group-hover:border-amber-300">Scroll for more answers</span>
+                        <span className="border-b border-dashed border-highlight-400/50 group-hover:border-highlight-300">Scroll for more answers</span>
                         <span className="text-lg animate-bounce">↓</span>
                       </button>
                       <span className="text-gray-600 text-xs">↓ or Space</span>
@@ -592,9 +592,9 @@ export default function Home() {
                           <div key={index} className="group">
                             <div className="flex items-start gap-2 mb-1">
                               <span className="text-gray-600 text-xs shrink-0">[{String(index + 1).padStart(2, '0')}]</span>
-                              <span className="text-amber-400 text-sm font-semibold">{qa.q}</span>
+                              <span className="text-highlight-400 text-sm font-semibold">{qa.q}</span>
                             </div>
-                            <div className="pl-8 text-amber-300/80 text-sm leading-relaxed">
+                            <div className="pl-8 text-highlight-300/80 text-sm leading-relaxed">
                               {qa.a}
                             </div>
                           </div>
@@ -608,7 +608,7 @@ export default function Home() {
                         }`}
                       >
                         <div className="bg-gradient-to-t from-[#111] via-[#111]/90 to-transparent h-8 w-full absolute bottom-0 pointer-events-none" />
-                        <span className="relative text-amber-400/60 text-xs animate-bounce">↓ scroll ↓</span>
+                        <span className="relative text-highlight-400/60 text-xs animate-bounce">↓ scroll ↓</span>
                       </div>
                     </div>
                   )}
@@ -623,25 +623,25 @@ export default function Home() {
                           <span className="text-gray-500">GOTO:</span>
                           <Link
                             href="/services"
-                            className="text-emerald-400 hover:text-amber-400 transition-colors"
+                            className="text-accent-400 hover:text-highlight-400 transition-colors"
                           >
                             <span className="underline">S</span>ervices
                           </Link>
                           <Link
                             href="/portfolio"
-                            className="text-emerald-400 hover:text-amber-400 transition-colors"
+                            className="text-accent-400 hover:text-highlight-400 transition-colors"
                           >
                             <span className="underline">P</span>ortfolio
                           </Link>
                           <Link
                             href="/library"
-                            className="text-emerald-400 hover:text-amber-400 transition-colors"
+                            className="text-accent-400 hover:text-highlight-400 transition-colors"
                           >
                             <span className="underline">L</span>ibrary
                           </Link>
                           <Link
                             href="/ai"
-                            className="text-purple-400 hover:text-purple-300 transition-colors"
+                            className="text-steel-400 hover:text-steel-300 transition-colors"
                           >
                             <span className="underline">A</span>I
                           </Link>
@@ -651,16 +651,16 @@ export default function Home() {
                         {showGamePrompt && (
                           <div>
                             <span className="text-gray-500">WOPR&gt;</span>{" "}
-                            <span className="text-amber-400">Do you want to play a game?</span>{" "}
+                            <span className="text-highlight-400">Do you want to play a game?</span>{" "}
                             <button
                               onClick={handleGameYes}
-                              className="text-amber-400 hover:text-amber-300 transition-colors"
+                              className="text-highlight-400 hover:text-highlight-300 transition-colors"
                             >
                               [<span className="underline">Y</span>]es
                             </button>{" "}
                             <button
                               onClick={handleGameNo}
-                              className="text-amber-400 hover:text-amber-300 transition-colors"
+                              className="text-highlight-400 hover:text-highlight-300 transition-colors"
                             >
                               [<span className="underline">N</span>]o
                             </button>
@@ -702,7 +702,7 @@ export default function Home() {
           {/* Section Header */}
           <div className="mb-16">
             <div className="font-mono text-sm text-gray-500 mb-4">
-              <span className="text-emerald-400">~/services</span> $ ls -la
+              <span className="text-accent-400">~/services</span> $ ls -la
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">
               Our <span className="gradient-text">Services</span>
@@ -721,7 +721,7 @@ export default function Home() {
                 className="terminal-card card-hover p-6 group"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-emerald-400 px-2 py-1 bg-emerald-400/10 rounded">
+                  <span className="font-mono text-xs text-accent-400 px-2 py-1 bg-accent-400/10 rounded">
                     {service.tag}
                   </span>
                   <span className="font-mono text-xs text-gray-500">
@@ -729,7 +729,7 @@ export default function Home() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-accent-400 transition-colors">
                   {service.title}
                 </h3>
 
@@ -737,7 +737,7 @@ export default function Home() {
                   {service.description}
                 </p>
 
-                <div className="font-mono text-xs text-gray-500 group-hover:text-emerald-400 transition-colors">
+                <div className="font-mono text-xs text-gray-500 group-hover:text-accent-400 transition-colors">
                   $ cd {service.name} <span className="animate-blink">_</span>
                 </div>
               </Link>
@@ -752,7 +752,7 @@ export default function Home() {
           {/* Section Header */}
           <div className="mb-16 text-center">
             <div className="font-mono text-sm text-gray-500 mb-4">
-              <span className="text-amber-400">root@servicevision</span>:<span className="text-emerald-400">~</span># cat capabilities.txt
+              <span className="text-highlight-400">root@servicevision</span>:<span className="text-accent-400">~</span># cat capabilities.txt
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">
               <span className="gradient-text-purple">AI</span> with <span className="gradient-text-amber">Guardrails</span>
@@ -765,17 +765,17 @@ export default function Home() {
           {/* Capabilities Grid */}
           <div className="terminal-window max-w-4xl mx-auto">
             <div className="terminal-header">
-              <span className="text-xs text-amber-400 font-mono">CAPABILITIES.SH</span>
+              <span className="text-xs text-highlight-400 font-mono">CAPABILITIES.SH</span>
               <span className="text-xs text-gray-600 font-mono ml-auto">running...</span>
             </div>
             <div className="terminal-body space-y-3">
               {capabilities.map((cap, index) => (
                 <div key={cap.cmd} className="flex items-start gap-4 group">
-                  <span className="text-emerald-400 font-mono text-sm shrink-0">
+                  <span className="text-accent-400 font-mono text-sm shrink-0">
                     [{String(index + 1).padStart(2, '0')}]
                   </span>
                   <div>
-                    <span className="text-amber-400 font-mono text-sm">{cap.cmd}</span>
+                    <span className="text-highlight-400 font-mono text-sm">{cap.cmd}</span>
                     <span className="text-gray-500 font-mono text-sm"> - </span>
                     <span className="text-gray-300 text-sm">{cap.desc}</span>
                   </div>
@@ -783,7 +783,7 @@ export default function Home() {
               ))}
               <div className="pt-4 border-t border-[#2a2a2a]">
                 <span className="text-gray-500 font-mono text-sm">$ </span>
-                <span className="text-emerald-400 font-mono text-sm">Ready to execute</span>
+                <span className="text-accent-400 font-mono text-sm">Ready to execute</span>
                 <span className="animate-blink ml-1">_</span>
               </div>
             </div>
@@ -798,10 +798,10 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="terminal-window max-w-3xl mx-auto text-center">
             <div className="terminal-header justify-center">
-              <span className="text-xs text-emerald-400 font-mono">IMPACT.LOG</span>
+              <span className="text-xs text-accent-400 font-mono">IMPACT.LOG</span>
             </div>
             <div className="p-8 sm:p-12">
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full border-2 border-emerald-400 mb-6">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full border-2 border-accent-400 mb-6">
                 <span className="text-2xl font-bold phosphor-text font-mono">10%</span>
               </div>
 
@@ -810,20 +810,20 @@ export default function Home() {
               </h2>
 
               <p className="text-gray-400 leading-relaxed mb-6 max-w-xl mx-auto">
-                We donate <span className="text-emerald-400 font-semibold">10% of our profits</span> to
+                We donate <span className="text-accent-400 font-semibold">10% of our profits</span> to
                 organizations using technology to make a positive impact.
               </p>
 
               <div className="font-mono text-sm">
                 <span className="text-gray-500">[LOG] </span>
-                <span className="text-emerald-400">profit_share: </span>
+                <span className="text-accent-400">profit_share: </span>
                 <span className="text-white">tech_for_good_orgs</span>
               </div>
 
               <div className="mt-8">
                 <Link
                   href="/about#impact"
-                  className="inline-flex items-center gap-2 text-emerald-400 font-mono text-sm hover:text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-2 text-accent-400 font-mono text-sm hover:text-accent-300 transition-colors"
                 >
                   Learn more about our impact
                   <span className="text-lg">→</span>
@@ -839,7 +839,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="font-mono text-sm text-gray-500 mb-6">
-              <span className="text-emerald-400">$</span> ready_to_start --mode=conversation
+              <span className="text-accent-400">$</span> ready_to_start --mode=conversation
             </div>
 
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
@@ -868,9 +868,9 @@ export default function Home() {
             </div>
 
             <div className="mt-12 font-mono text-sm text-gray-500">
-              <span className="text-emerald-400">status:</span> online |{" "}
-              <span className="text-emerald-400">response_time:</span> 4hr |{" "}
-              <span className="text-emerald-400">support:</span> 24/7
+              <span className="text-accent-400">status:</span> online |{" "}
+              <span className="text-accent-400">response_time:</span> 4hr |{" "}
+              <span className="text-accent-400">support:</span> 24/7
             </div>
           </div>
         </div>

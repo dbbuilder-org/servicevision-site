@@ -10,7 +10,7 @@ function ModernAbout() {
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <div className="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
+          <div className="w-20 h-20 mx-auto bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
             SV
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -31,7 +31,7 @@ function ModernAbout() {
             { value: "100%", label: "Compliance" },
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
-              <div className="text-3xl font-bold text-emerald-400">{stat.value}</div>
+              <div className="text-3xl font-bold text-accent-400">{stat.value}</div>
               <div className="text-sm text-gray-500 mt-1 uppercase tracking-wider">{stat.label}</div>
             </div>
           ))}
@@ -98,7 +98,7 @@ function ModernAbout() {
           ].map((item) => (
             <div key={item.title} className="bg-[#111] border border-[#222] rounded-xl p-6">
               <div className="flex items-start gap-4">
-                <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-400">
+                <div className="p-2 bg-accent-500/10 rounded-lg text-accent-400">
                   {item.icon}
                 </div>
                 <div>
@@ -111,9 +111,9 @@ function ModernAbout() {
         </div>
 
         {/* Impact Section */}
-        <div className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 rounded-xl p-8">
+        <div className="bg-gradient-to-r from-accent-500/10 to-accent-500/10 border border-accent-500/20 rounded-xl p-8">
           <div className="flex items-center gap-6 flex-wrap">
-            <div className="text-5xl font-bold text-emerald-400">25%</div>
+            <div className="text-5xl font-bold text-accent-400">25%</div>
             <div>
               <div className="text-white font-semibold mb-1">Of Profits Donated</div>
               <p className="text-gray-400 text-sm">
@@ -129,7 +129,7 @@ function ModernAbout() {
           <p className="text-gray-400 text-sm mb-6">Schedule a call with a senior engineer today.</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-8 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-8 py-3 rounded-lg transition-colors"
           >
             Get in Touch
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

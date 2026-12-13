@@ -82,7 +82,7 @@ function ModernContact() {
 
         {/* Success State */}
         {status === "success" ? (
-          <div className="bg-[#111] border border-emerald-500/30 rounded-lg p-6 text-center">
+          <div className="bg-[#111] border border-accent-500/30 rounded-lg p-6 text-center">
             <div className="text-4xl mb-3">✓</div>
             <h2 className="text-xl font-bold text-white mb-2">Message Sent</h2>
             <p className="text-gray-400 text-sm mb-4">
@@ -102,7 +102,7 @@ function ModernContact() {
               {/* To field - read only */}
               <div>
                 <label className="block text-xs font-medium text-gray-500 mb-1">To</label>
-                <div className="px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-emerald-400 font-mono text-sm">
+                <div className="px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-accent-400 font-mono text-sm">
                   info@servicevision.io
                 </div>
               </div>
@@ -117,7 +117,7 @@ function ModernContact() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Jane Smith"
-                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors"
+                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -128,7 +128,7 @@ function ModernContact() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="jane@company.com"
-                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors"
+                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -142,7 +142,7 @@ function ModernContact() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+1 (555) 000-0000"
-                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors"
+                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -152,7 +152,7 @@ function ModernContact() {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Acme Corp"
-                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors"
+                    className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -166,7 +166,7 @@ function ModernContact() {
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="Let's discuss my project"
-                  className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors"
+                  className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors"
                 />
               </div>
 
@@ -179,7 +179,7 @@ function ModernContact() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell us about your project..."
-                  className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors resize-none"
+                  className="w-full px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-white text-sm placeholder-gray-600 focus:border-accent-500 focus:outline-none transition-colors resize-none"
                 />
               </div>
             </div>
@@ -218,7 +218,7 @@ function ModernContact() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-400">
             <a
               href="mailto:info@servicevision.io"
-              className="hover:text-emerald-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
             >
               info@servicevision.io
             </a>

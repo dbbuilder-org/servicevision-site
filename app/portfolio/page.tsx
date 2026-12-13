@@ -98,7 +98,7 @@ function ModernPortfolio() {
               key={stat.label}
               className="bg-[#111] border border-[#222] rounded-lg p-4 text-center"
             >
-              <div className="text-2xl font-bold text-emerald-400">{stat.value}</div>
+              <div className="text-2xl font-bold text-accent-400">{stat.value}</div>
               <div className="text-xs text-gray-500 mt-1">{stat.label}</div>
             </div>
           ))}
@@ -107,7 +107,7 @@ function ModernPortfolio() {
         {/* Featured Projects */}
         <div className="mb-12">
           <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
+            <span className="w-2 h-2 bg-accent-500 rounded-full"></span>
             Featured Projects
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -117,15 +117,15 @@ function ModernPortfolio() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-[#111] border border-[#222] rounded-xl p-6 hover:border-emerald-500/30 transition-all duration-300"
+                className="group bg-[#111] border border-[#222] rounded-xl p-6 hover:border-accent-500/30 transition-all duration-300"
               >
                 {/* Project Icon */}
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 rounded-lg flex items-center justify-center text-emerald-400 font-bold text-lg mb-4 group-hover:from-emerald-500/30 group-hover:to-emerald-600/30 transition-colors">
+                <div className="w-12 h-12 bg-gradient-to-br from-accent-500/20 to-accent-600/20 rounded-lg flex items-center justify-center text-accent-400 font-bold text-lg mb-4 group-hover:from-accent-500/30 group-hover:to-accent-600/30 transition-colors">
                   {project.name.substring(0, 2).toUpperCase()}
                 </div>
 
                 {/* Project Info */}
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-accent-400 transition-colors">
                   {project.name}
                 </h3>
                 <p className="text-sm text-gray-400 mb-4 line-clamp-2">
@@ -145,7 +145,7 @@ function ModernPortfolio() {
                 </div>
 
                 {/* Arrow */}
-                <div className="mt-4 flex items-center text-sm text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="mt-4 flex items-center text-sm text-accent-500 opacity-0 group-hover:opacity-100 transition-opacity">
                   Visit Site
                   <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -159,11 +159,11 @@ function ModernPortfolio() {
         {/* NDA Projects */}
         <div className="mb-12">
           <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-            <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+            <span className="w-2 h-2 bg-steel-500 rounded-full"></span>
             Enterprise Projects (NDA)
           </h2>
           <div className="bg-[#111] border border-[#222] rounded-xl overflow-hidden">
-            <div className="p-4 bg-purple-500/5 border-b border-[#222]">
+            <div className="p-4 bg-steel-500/5 border-b border-[#222]">
               <p className="text-sm text-gray-400">
                 Details available during consultation. These represent a sample of our enterprise work.
               </p>
@@ -177,8 +177,8 @@ function ModernPortfolio() {
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center">
-                        <svg className="w-5 h-5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+                      <div className="w-10 h-10 bg-steel-500/10 rounded-lg flex items-center justify-center">
+                        <svg className="w-5 h-5 text-steel-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                         </svg>
                       </div>
@@ -190,7 +190,7 @@ function ModernPortfolio() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-sm font-medium text-emerald-400">{project.outcome}</div>
+                      <div className="text-sm font-medium text-accent-400">{project.outcome}</div>
                     </div>
                   </div>
                 </div>
@@ -200,14 +200,14 @@ function ModernPortfolio() {
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-gradient-to-r from-purple-500/10 via-emerald-500/5 to-purple-500/10 border border-purple-500/20 rounded-xl p-8">
+        <div className="text-center bg-gradient-to-r from-steel-500/10 via-accent-500/5 to-steel-500/10 border border-steel-500/20 rounded-xl p-8">
           <h2 className="text-2xl font-bold text-white mb-2">Want to See More?</h2>
           <p className="text-gray-400 mb-6">
             Schedule a call to discuss detailed case studies and how we can help with your project.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
             Request Case Studies
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

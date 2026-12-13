@@ -107,7 +107,7 @@ function ModernServices() {
               key={service.id}
               className={`group relative bg-[#111] border rounded-xl p-6 transition-all duration-300 cursor-pointer ${
                 activeService === service.id
-                  ? "border-emerald-500/50 shadow-lg shadow-emerald-500/10"
+                  ? "border-accent-500/50 shadow-lg shadow-accent-500/10"
                   : "border-[#222] hover:border-[#333]"
               }`}
               onClick={() => setActiveService(activeService === service.id ? null : service.id)}
@@ -116,8 +116,8 @@ function ModernServices() {
               <div className="flex items-start gap-4 mb-4">
                 <div className={`p-3 rounded-lg transition-colors ${
                   activeService === service.id
-                    ? "bg-emerald-500/20 text-emerald-400"
-                    : "bg-[#1a1a1a] text-gray-400 group-hover:text-emerald-400"
+                    ? "bg-accent-500/20 text-accent-400"
+                    : "bg-[#1a1a1a] text-gray-400 group-hover:text-accent-400"
                 }`}>
                   {service.icon}
                 </div>
@@ -135,7 +135,7 @@ function ModernServices() {
                   <ul className="space-y-3">
                     {service.features.map((feature, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm">
-                        <span className="text-emerald-500 mt-0.5">
+                        <span className="text-accent-500 mt-0.5">
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
@@ -172,7 +172,7 @@ function ModernServices() {
             {process.map((item, i) => (
               <div key={item.step} className="relative">
                 <div className="bg-[#111] border border-[#222] rounded-lg p-5 h-full">
-                  <div className="text-3xl font-bold text-emerald-500/30 mb-2">{item.step}</div>
+                  <div className="text-3xl font-bold text-accent-500/30 mb-2">{item.step}</div>
                   <h3 className="text-lg font-semibold text-white mb-1">{item.title}</h3>
                   <p className="text-sm text-gray-400">{item.desc}</p>
                 </div>
@@ -189,14 +189,14 @@ function ModernServices() {
         </div>
 
         {/* CTA Section */}
-        <div className="text-center bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-emerald-500/10 border border-emerald-500/20 rounded-xl p-8">
+        <div className="text-center bg-gradient-to-r from-accent-500/10 via-accent-500/5 to-accent-500/10 border border-accent-500/20 rounded-xl p-8">
           <h2 className="text-2xl font-bold text-white mb-2">Ready to Get Started?</h2>
           <p className="text-gray-400 mb-6">
             Schedule a call with a senior engineer. No salespeople, no pressure.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
             Start a Conversation
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

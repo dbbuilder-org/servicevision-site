@@ -43,16 +43,16 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-purple-500/30">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-steel-500/30">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Global">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex lg:flex-1">
             <Link href="/" className="group flex items-center gap-1">
               <span className="font-heading font-bold transition-colors">
-                <span className="text-purple-400">&gt;</span><span className="text-white group-hover:text-purple-300">SERVICEVISION</span><span className="text-purple-400">AI</span><span className="text-white group-hover:text-purple-300">.com</span>
+                <span className="text-steel-400">&gt;</span><span className="text-white group-hover:text-steel-300">SERVICEVISION</span><span className="text-steel-400">AI</span><span className="text-white group-hover:text-steel-300">.com</span>
               </span>
-              {shouldBlink && <span className="hidden sm:inline-block w-2 h-5 bg-purple-400 animate-blink" />}
+              {shouldBlink && <span className="hidden sm:inline-block w-2 h-5 bg-steel-400 animate-blink" />}
             </Link>
           </div>
 
@@ -60,7 +60,7 @@ export default function Header() {
           <div className="flex lg:hidden">
             <button
               type="button"
-              className="text-gray-400 hover:text-emerald-400 transition-colors p-2"
+              className="text-gray-400 hover:text-accent-400 transition-colors p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <span className="sr-only">Toggle menu</span>
@@ -82,16 +82,16 @@ export default function Header() {
                   className={`relative px-4 py-2 text-sm font-medium transition-colors font-mono ${
                     isAI
                       ? isActive
-                        ? "text-purple-300"
-                        : "text-purple-400 hover:text-purple-300"
+                        ? "text-steel-300"
+                        : "text-steel-400 hover:text-steel-300"
                       : isActive
-                        ? "text-emerald-400"
-                        : "text-gray-400 hover:text-emerald-400"
+                        ? "text-accent-400"
+                        : "text-gray-400 hover:text-accent-400"
                   }`}
                 >
                   {item.name}
                   {isActive && (
-                    <span className={`absolute bottom-0 left-2 right-2 h-0.5 rounded-full ${isAI ? "bg-purple-400" : "bg-emerald-400"}`} />
+                    <span className={`absolute bottom-0 left-2 right-2 h-0.5 rounded-full ${isAI ? "bg-steel-400" : "bg-accent-400"}`} />
                   )}
                 </Link>
               );
@@ -114,7 +114,7 @@ export default function Header() {
               href="/contact"
               className={`rounded-md text-sm px-4 py-2 font-medium border transition-colors ${
                 pathname === "/contact"
-                  ? "bg-emerald-500 border-emerald-500 text-white"
+                  ? "bg-accent-500 border-accent-500 text-white"
                   : "btn-retro"
               }`}
             >
@@ -140,15 +140,15 @@ export default function Header() {
                   className={`block px-4 py-3 text-base font-medium transition-colors font-mono border-l-2 ${
                     isAI
                       ? isActive
-                        ? "text-purple-400 border-purple-400"
-                        : "text-purple-400 hover:text-purple-300 hover:bg-[#111111] border-transparent"
+                        ? "text-steel-400 border-steel-400"
+                        : "text-steel-400 hover:text-steel-300 hover:bg-[#111111] border-transparent"
                       : isActive
-                        ? "text-emerald-400 border-emerald-400"
-                        : "text-gray-400 hover:text-emerald-400 hover:bg-[#111111] border-transparent"
+                        ? "text-accent-400 border-accent-400"
+                        : "text-gray-400 hover:text-accent-400 hover:bg-[#111111] border-transparent"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span className={isAI ? "text-purple-400 mr-2" : "text-emerald-400 mr-2"}>&gt;</span>
+                  <span className={isAI ? "text-steel-400 mr-2" : "text-accent-400 mr-2"}>&gt;</span>
                   {item.name}
                 </Link>
               );
@@ -170,7 +170,7 @@ export default function Header() {
                   href="/contact"
                   className={`rounded-md text-sm px-4 py-3 flex-1 text-center font-medium border transition-colors ${
                     pathname === "/contact"
-                      ? "bg-emerald-500 border-emerald-500 text-white"
+                      ? "bg-accent-500 border-accent-500 text-white"
                       : "btn-retro"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
