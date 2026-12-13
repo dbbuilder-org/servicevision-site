@@ -129,7 +129,7 @@ function ModernAbout() {
           <p className="text-gray-400 text-sm mb-6">Schedule a call with a senior engineer today.</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-8 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-medium px-8 py-3 rounded-lg transition-colors"
           >
             Get in Touch
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

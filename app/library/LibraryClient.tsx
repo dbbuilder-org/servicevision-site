@@ -156,7 +156,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
             </div>
             <Link
               href="/md"
-              className="inline-flex items-center gap-2 bg-steel-600 hover:bg-steel-500 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-steel-600 hover:bg-steel-700 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
             >
               Try Editor
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -172,7 +172,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
           <p className="text-gray-400 mb-6">Our team has 25 years of enterprise experience.</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
             Start a Conversation
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

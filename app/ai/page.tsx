@@ -1438,7 +1438,7 @@ export default function AIPage() {
                     <button
                       type="submit"
                       disabled={isTyping || !userInput.trim()}
-                      className="bg-steel-600 hover:bg-steel-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-3 py-2 rounded transition-all text-xs"
+                      className="bg-steel-600 hover:bg-steel-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-3 py-2 rounded transition-all text-xs"
                     >
                       Send
                     </button>
@@ -1453,7 +1453,7 @@ export default function AIPage() {
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            className="fixed bottom-6 right-6 z-50 bg-steel-600 hover:bg-steel-500 text-white p-4 rounded-full shadow-lg shadow-steel-500/30 transition-all lg:hidden"
+            className="fixed bottom-6 right-6 z-50 bg-steel-600 hover:bg-steel-700 text-white p-4 rounded-full shadow-lg shadow-steel-500/30 transition-all lg:hidden"
           >
             <span className="text-xl">💬</span>
           </button>
