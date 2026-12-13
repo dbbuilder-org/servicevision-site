@@ -124,7 +124,7 @@ export default function Footer() {
 
           {/* Services column */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-mono mb-4">
+            <h3 className="text-sm font-semibold text-white mb-4">
               ./services
             </h3>
             <ul className="space-y-3">
@@ -144,7 +144,7 @@ export default function Footer() {
 
           {/* Constellation / sibling divisions column */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-mono mb-4">
+            <h3 className="text-sm font-semibold text-white mb-4">
               ./constellation
             </h3>
             <ul className="space-y-3">
@@ -169,7 +169,7 @@ export default function Footer() {
 
           {/* Company column */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-mono mb-4">
+            <h3 className="text-sm font-semibold text-white mb-4">
               ./company
             </h3>
             <ul className="space-y-3">
@@ -192,7 +192,7 @@ export default function Footer() {
 
             {/* Contact info */}
             <div className="mt-8">
-              <h3 className="text-sm font-semibold text-white font-mono mb-3">
+              <h3 className="text-sm font-semibold text-white mb-3">
                 ./contact
               </h3>
               <a

@@ -49,7 +49,7 @@ export default function Header() {
           {/* Logo */}
           <div className="flex lg:flex-1">
             <Link href="/" className="group flex items-center gap-1">
-              <span className="font-mono font-bold transition-colors">
+              <span className="font-heading font-bold transition-colors">
                 <span className="text-purple-400">&gt;</span><span className="text-white group-hover:text-purple-300">SERVICEVISION</span><span className="text-purple-400">AI</span><span className="text-white group-hover:text-purple-300">.com</span>
               </span>
               {shouldBlink && <span className="hidden sm:inline-block w-2 h-5 bg-purple-400 animate-blink" />}

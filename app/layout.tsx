@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Lato } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,9 +9,17 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ReCaptchaProvider from "@/components/ReCaptchaProvider";
 import "./globals.css";
 
-const inter = Inter({
+// Family type (Chris, December 11, 2026): Lato for headings and the wordmark, Atkinson Hyperlegible Next
+// for body text, UI, forms and tables, system monospace for code. Both are self-hosted by next/font.
+const lato = Lato({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "700"],
+  variable: "--font-lato",
+});
+
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--font-atkinson",
 });
 
 export const metadata: Metadata = {
@@ -77,11 +85,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${lato.variable} ${atkinson.variable}`}>
       <head>
         <EasterEgg />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <GoogleAnalytics />
         <ReCaptchaProvider>
           <Header />

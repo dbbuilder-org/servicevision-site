@@ -52,7 +52,8 @@ export const colors = {
 export const typography = {
   // Font family
   fontFamily: {
-    sans: ['Inter', 'system-ui', 'sans-serif'],
+    sans: ['Atkinson Hyperlegible Next', 'system-ui', 'sans-serif'],
+    heading: ['Lato', 'system-ui', 'sans-serif'],
   },
 
   // Heading styles
