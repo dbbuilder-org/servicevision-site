@@ -818,7 +818,7 @@ export default function AIPage() {
       onDragStart={(e) => handleDragStart(e, block)}
       onClick={() => handleBlockClick(block)}
       title={`Click to discuss: ${block.prompt.slice(0, 80)}...`}
-      className="text-purple-400 underline decoration-purple-500/50 underline-offset-2 cursor-pointer hover:text-purple-300 hover:decoration-purple-400 transition-all"
+      className="text-steel-400 underline decoration-steel-500/50 underline-offset-2 cursor-pointer hover:text-steel-300 hover:decoration-steel-400 transition-all"
     >
       {block.title}
     </span>
@@ -830,9 +830,9 @@ export default function AIPage() {
       onDragStart={(e) => handleDragStart(e, block)}
       onClick={() => handleBlockClick(block)}
       title={`Click to discuss: ${block.prompt.slice(0, 80)}...`}
-      className="flex items-center gap-2 px-3 py-2 bg-[#111] border border-[#2a2a2a] rounded-lg cursor-grab active:cursor-grabbing hover:border-purple-500/50 transition-all select-none group"
+      className="flex items-center gap-2 px-3 py-2 bg-[#111] border border-[#2a2a2a] rounded-lg cursor-grab active:cursor-grabbing hover:border-steel-500/50 transition-all select-none group"
     >
-      <span className="font-mono text-[10px] text-purple-400 px-1.5 py-0.5 bg-purple-400/10 rounded shrink-0">
+      <span className="font-mono text-[10px] text-steel-400 px-1.5 py-0.5 bg-steel-400/10 rounded shrink-0">
         {block.code}
       </span>
       <span className="text-xs text-gray-400 group-hover:text-white transition-colors">
@@ -861,7 +861,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('capabilities')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-steel-400 hover:text-steel-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['capabilities'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['capabilities'] ? 'Hide capabilities' : 'Explore key AI competencies'}
@@ -881,7 +881,7 @@ export default function AIPage() {
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
               <div className="font-mono text-xs text-gray-600 mb-2">
-                <span className="text-purple-400">~/capabilities</span>
+                <span className="text-steel-400">~/capabilities</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 What We Build
@@ -899,7 +899,7 @@ export default function AIPage() {
                     onDragStart={(e) => handleDragStart(e, block)}
                     onClick={() => handleBlockClick(block)}
                     title={`Click to discuss: ${block.prompt.slice(0, 80)}...`}
-                    className="text-gray-300 hover:text-purple-300 cursor-pointer transition-colors px-2 py-0.5 hover:bg-purple-500/10 rounded"
+                    className="text-gray-300 hover:text-steel-300 cursor-pointer transition-colors px-2 py-0.5 hover:bg-steel-500/10 rounded"
                   >
                     • {block.title}
                   </span>
@@ -908,7 +908,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('whatWeBuild')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-steel-400 hover:text-steel-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['whatWeBuild'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['whatWeBuild'] ? 'Hide details' : 'See how we work'}
@@ -966,7 +966,7 @@ export default function AIPage() {
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
               <div className="font-mono text-xs text-gray-600 mb-2">
-                <span className="text-purple-400">~/use_cases</span>
+                <span className="text-steel-400">~/use_cases</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 Challenges We Solve
@@ -980,7 +980,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('challenges')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-steel-400 hover:text-steel-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['challenges'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['challenges'] ? 'Hide options' : 'Explore specific challenges'}
@@ -1029,7 +1029,7 @@ export default function AIPage() {
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
               <div className="font-mono text-xs text-gray-600 mb-2">
-                <span className="text-purple-400">~/stack</span>
+                <span className="text-steel-400">~/stack</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 Your <span className="gradient-text-purple">Tech Stack</span>, Our Expertise
@@ -1042,7 +1042,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('stack')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-steel-400 hover:text-steel-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['stack'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['stack'] ? 'Hide technologies' : 'See supported technologies'}
@@ -1107,7 +1107,7 @@ export default function AIPage() {
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
               <div className="font-mono text-xs text-gray-600 mb-2">
-                <span className="text-purple-400">~/integrations</span>
+                <span className="text-steel-400">~/integrations</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 Best of Breed <span className="gradient-text-purple">Integrations</span>
@@ -1120,7 +1120,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('integrations')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-steel-400 hover:text-steel-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['integrations'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['integrations'] ? 'Hide integrations' : 'See preferred integrations'}
@@ -1188,7 +1188,7 @@ export default function AIPage() {
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
               <div className="font-mono text-xs text-gray-600 mb-2">
-                <span className="text-emerald-400">~/compliance</span>
+                <span className="text-accent-400">~/compliance</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 Built for <span className="gradient-text">Compliance</span>
@@ -1201,7 +1201,7 @@ export default function AIPage() {
 
               <button
                 onClick={() => toggleSection('compliance')}
-                className="text-emerald-400 hover:text-emerald-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
+                className="text-accent-400 hover:text-accent-300 text-sm font-mono mb-4 flex items-center gap-2 transition-colors"
               >
                 <span className={`transition-transform ${expandedSections['compliance'] ? 'rotate-90' : ''}`}>▶</span>
                 {expandedSections['compliance'] ? 'Hide frameworks' : 'See compliance frameworks'}
@@ -1241,7 +1241,7 @@ export default function AIPage() {
           {/* CTA */}
           <section className="py-12">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="bg-gradient-to-r from-purple-900/20 to-emerald-900/20 border border-purple-500/30 rounded-lg p-6 text-center">
+              <div className="bg-gradient-to-r from-steel-900/20 to-accent-900/20 border border-steel-500/30 rounded-lg p-6 text-center">
                 <h3 className="text-xl font-bold text-white mb-2">Ready to get started?</h3>
                 <p className="text-gray-400 text-sm mb-4">
                   Use the AI assistant to explore your options, or schedule a call to discuss specifics.
@@ -1249,7 +1249,7 @@ export default function AIPage() {
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Link
                     href="/contact"
-                    className="bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-medium px-5 py-2.5 rounded-lg transition-all text-sm"
+                    className="bg-gradient-to-r from-steel-600 to-steel-500 hover:from-steel-500 hover:to-steel-400 text-white font-medium px-5 py-2.5 rounded-lg transition-all text-sm"
                   >
                     Schedule a Call
                   </Link>
@@ -1267,7 +1267,7 @@ export default function AIPage() {
                 <button
                   onClick={() => setShowAdventure(true)}
                   title="Launch The Silicon Frontier - a text adventure game"
-                  className="text-amber-400 hover:text-amber-300 text-sm font-mono transition-colors"
+                  className="text-highlight-400 hover:text-highlight-300 text-sm font-mono transition-colors"
                 >
                   Do you want to play a game?
                 </button>
@@ -1291,8 +1291,8 @@ export default function AIPage() {
             {!sidebarCollapsed && (
               <>
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
-                  <span className="font-mono text-xs text-purple-400">AI Assistant</span>
+                  <span className="w-2 h-2 bg-steel-400 rounded-full animate-pulse" />
+                  <span className="font-mono text-xs text-steel-400">AI Assistant</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
@@ -1322,7 +1322,7 @@ export default function AIPage() {
             {sidebarCollapsed && (
               <button
                 onClick={() => setSidebarCollapsed(false)}
-                className="w-full h-full flex items-center justify-center text-gray-500 hover:text-purple-400 transition-colors"
+                className="w-full h-full flex items-center justify-center text-gray-500 hover:text-steel-400 transition-colors"
                 title="Expand"
               >
                 <span className="text-sm">‹</span>
@@ -1342,7 +1342,7 @@ export default function AIPage() {
                       onClick={() => handleBlockClick(block)}
                       disabled={isTyping}
                       title={block.prompt}
-                      className="text-left px-2 py-1.5 bg-purple-500/10 border border-purple-500/30 rounded text-[10px] text-purple-300 hover:bg-purple-500/20 hover:border-purple-400/50 transition-all disabled:opacity-50 leading-tight"
+                      className="text-left px-2 py-1.5 bg-steel-500/10 border border-steel-500/30 rounded text-[10px] text-steel-300 hover:bg-steel-500/20 hover:border-steel-400/50 transition-all disabled:opacity-50 leading-tight"
                     >
                       {block.title}
                     </button>
@@ -1353,7 +1353,7 @@ export default function AIPage() {
               {/* Drop Zone & Messages */}
               <div
                 className={`flex flex-col h-[calc(100%-8.5rem)] transition-colors ${
-                  dragOver ? "bg-purple-500/10" : ""
+                  dragOver ? "bg-steel-500/10" : ""
                 }`}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
@@ -1361,10 +1361,10 @@ export default function AIPage() {
               >
                 {/* Drop indicator */}
                 {dragOver && (
-                  <div className="absolute inset-x-0 top-[8.5rem] bottom-0 flex items-center justify-center bg-purple-500/5 border-2 border-dashed border-purple-500/50 rounded-lg m-2 pointer-events-none z-10">
+                  <div className="absolute inset-x-0 top-[8.5rem] bottom-0 flex items-center justify-center bg-steel-500/5 border-2 border-dashed border-steel-500/50 rounded-lg m-2 pointer-events-none z-10">
                     <div className="text-center">
-                      <div className="text-purple-400 text-xl mb-1">⊕</div>
-                      <div className="text-purple-400 font-mono text-xs">Drop to chat</div>
+                      <div className="text-steel-400 text-xl mb-1">⊕</div>
+                      <div className="text-steel-400 font-mono text-xs">Drop to chat</div>
                     </div>
                   </div>
                 )}
@@ -1379,14 +1379,14 @@ export default function AIPage() {
                       <div
                         className={`max-w-[90%] rounded-lg px-3 py-2 ${
                           message.type === "user"
-                            ? "bg-purple-400/20 border border-purple-400/30 text-purple-100"
+                            ? "bg-steel-400/20 border border-steel-400/30 text-steel-100"
                             : "bg-[#151515] border border-[#2a2a2a] text-gray-300"
                         }`}
                       >
                         {message.type === "ai" && (
                           <div className="flex items-center gap-1.5 mb-1">
-                            <span className="w-1.5 h-1.5 bg-purple-400 rounded-full" />
-                            <span className="font-mono text-[9px] text-purple-400">AI</span>
+                            <span className="w-1.5 h-1.5 bg-steel-400 rounded-full" />
+                            <span className="font-mono text-[9px] text-steel-400">AI</span>
                           </div>
                         )}
                         <p className="text-xs leading-relaxed">{message.content}</p>
@@ -1398,12 +1398,12 @@ export default function AIPage() {
                     <div className="flex justify-start">
                       <div className="max-w-[90%] rounded-lg px-3 py-2 bg-[#151515] border border-[#2a2a2a]">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <span className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" />
-                          <span className="font-mono text-[9px] text-purple-400">AI</span>
+                          <span className="w-1.5 h-1.5 bg-steel-400 rounded-full animate-pulse" />
+                          <span className="font-mono text-[9px] text-steel-400">AI</span>
                         </div>
                         <p className="text-xs leading-relaxed text-gray-300">
                           {currentTypingText}
-                          <span className="inline-block w-1 h-3 bg-purple-400 ml-0.5 animate-blink" />
+                          <span className="inline-block w-1 h-3 bg-steel-400 ml-0.5 animate-blink" />
                         </p>
                       </div>
                     </div>
@@ -1413,7 +1413,7 @@ export default function AIPage() {
                     <div className="flex justify-start">
                       <div className="rounded-lg px-3 py-2 bg-[#151515] border border-[#2a2a2a]">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" />
+                          <span className="w-1.5 h-1.5 bg-steel-400 rounded-full animate-pulse" />
                           <span className="font-mono text-[9px] text-gray-500">thinking...</span>
                         </div>
                       </div>
@@ -1433,12 +1433,12 @@ export default function AIPage() {
                       onChange={(e) => setUserInput(e.target.value)}
                       placeholder="Ask anything..."
                       disabled={isTyping}
-                      className="flex-1 bg-[#1a1a1a] border border-[#2a2a2a] rounded px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 disabled:opacity-50"
+                      className="flex-1 bg-[#1a1a1a] border border-[#2a2a2a] rounded px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-steel-500/50 disabled:opacity-50"
                     />
                     <button
                       type="submit"
                       disabled={isTyping || !userInput.trim()}
-                      className="bg-purple-600 hover:bg-purple-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-3 py-2 rounded transition-all text-xs"
+                      className="bg-steel-600 hover:bg-steel-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-3 py-2 rounded transition-all text-xs"
                     >
                       Send
                     </button>
@@ -1453,7 +1453,7 @@ export default function AIPage() {
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            className="fixed bottom-6 right-6 z-50 bg-purple-600 hover:bg-purple-500 text-white p-4 rounded-full shadow-lg shadow-purple-500/30 transition-all lg:hidden"
+            className="fixed bottom-6 right-6 z-50 bg-steel-600 hover:bg-steel-700 text-white p-4 rounded-full shadow-lg shadow-steel-500/30 transition-all lg:hidden"
           >
             <span className="text-xl">💬</span>
           </button>
@@ -1463,9 +1463,9 @@ export default function AIPage() {
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            className="fixed top-20 right-4 z-50 bg-[#111] border border-purple-500/50 text-purple-400 hover:bg-purple-500/10 px-3 py-2 rounded-lg transition-all hidden lg:flex items-center gap-2 text-xs font-mono"
+            className="fixed top-20 right-4 z-50 bg-[#111] border border-steel-500/50 text-steel-400 hover:bg-steel-500/10 px-3 py-2 rounded-lg transition-all hidden lg:flex items-center gap-2 text-xs font-mono"
           >
-            <span className="w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
+            <span className="w-2 h-2 bg-steel-400 rounded-full animate-pulse" />
             Open AI Chat
           </button>
         )}
@@ -1476,7 +1476,7 @@ export default function AIPage() {
         <div className="fixed inset-0 z-[9999] bg-black flex flex-col">
           <div className="bg-[#111] border-b border-[#333] px-4 py-2 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <span className="text-emerald-400 font-mono text-sm">SERVICEVISION ARCADE</span>
+              <span className="text-accent-400 font-mono text-sm">SERVICEVISION ARCADE</span>
               <span className="text-gray-600 font-mono text-xs">// The Silicon Frontier</span>
             </div>
             <button

@@ -8,7 +8,7 @@ const eras = [
   { name: "Networks", year: "1995", href: "/services", label: "Windows Era", color: "from-[#008080] to-[#004040]" },
   { name: "Web", year: "2000", href: "/portfolio", label: "Dot-Com", color: "from-blue-600 to-purple-600" },
   { name: "Cloud", year: "2010", href: "/library", label: "Mobile", color: "from-slate-700 to-slate-900" },
-  { name: "AI", year: "2026", href: "/ai", label: "AI Era", color: "from-emerald-600 to-emerald-800" },
+  { name: "AI", year: "2026", href: "/ai", label: "AI Era", color: "from-accent-600 to-accent-800" },
 ];
 
 // Map pages to their era
@@ -33,7 +33,7 @@ export default function EraFooter() {
           {/* Left: Tagline link */}
           <Link
             href="/blog/what-40-years-of-computing-taught-us"
-            className="font-mono text-xs sm:text-sm text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1.5"
+            className="font-mono text-xs sm:text-sm text-steel-400 hover:text-steel-300 transition-colors flex items-center gap-1.5"
           >
             <svg className="w-3 h-3 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -84,7 +84,7 @@ export default function EraFooter() {
           {/* Right: Start a Conversation */}
           <Link
             href="/contact"
-            className="font-mono text-xs sm:text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
+            className="font-mono text-xs sm:text-sm text-accent-400 hover:text-accent-300 transition-colors"
           >
             Start a Conversation →
           </Link>

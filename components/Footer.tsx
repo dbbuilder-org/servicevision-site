@@ -46,23 +46,23 @@ export default function Footer() {
   return (
     <footer className="bg-[#0a0a0a]">
       {/* Gradient separator */}
-      <div className="h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
-      <div className="h-16 bg-gradient-to-b from-purple-900/20 to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-steel-500/50 to-transparent" />
+      <div className="h-16 bg-gradient-to-b from-steel-900/20 to-transparent" />
 
       {/* ===== MOBILE FOOTER (< md) ===== */}
       <div className="md:hidden px-6 py-8">
         <Link href="/contact" className="block text-center group">
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="text-emerald-400 font-mono text-lg">&gt;</span>
-            <span className="font-bold text-white text-xl group-hover:text-emerald-400 transition-colors">
+            <span className="text-accent-400 font-mono text-lg">&gt;</span>
+            <span className="font-bold text-white text-xl group-hover:text-accent-400 transition-colors">
               ServiceVision
             </span>
           </div>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">
             AI-powered software development with the high-touch, compliance-first service you deserve.
           </p>
-          <span className="inline-flex items-center gap-2 text-emerald-400 text-sm font-medium">
-            <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+          <span className="inline-flex items-center gap-2 text-accent-400 text-sm font-medium">
+            <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
             Get in touch →
           </span>
         </Link>
@@ -74,7 +74,7 @@ export default function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-gray-400 hover:text-emerald-400 transition-colors font-mono"
+                className="text-xs text-gray-400 hover:text-accent-400 transition-colors font-mono"
               >
                 {item.name}
               </a>
@@ -96,15 +96,15 @@ export default function Footer() {
       <div className="hidden md:block mx-auto max-w-7xl px-6 py-16 lg:px-8">
         {/* Terminal-style header */}
         <div className="font-mono text-sm text-gray-500 mb-12">
-          <span className="text-emerald-400">$</span> cat footer.txt
+          <span className="text-accent-400">$</span> cat footer.txt
         </div>
 
         <div className="grid grid-cols-5 gap-12">
           {/* Brand column */}
           <div className="col-span-2">
             <Link href="/" className="inline-flex items-center gap-2 group">
-              <span className="text-emerald-400 font-mono text-lg">&gt;</span>
-              <span className="font-bold text-white text-xl group-hover:text-emerald-400 transition-colors">
+              <span className="text-accent-400 font-mono text-lg">&gt;</span>
+              <span className="font-bold text-white text-xl group-hover:text-accent-400 transition-colors">
                 ServiceVision
               </span>
             </Link>
@@ -113,7 +113,7 @@ export default function Footer() {
             </p>
             <div className="mt-6 font-mono text-xs text-gray-500">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+                <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
                 <span>status: online</span>
               </div>
               <p className="mt-3 text-gray-600">
@@ -132,7 +132,7 @@ export default function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-sm text-gray-400 hover:text-emerald-400 transition-colors font-mono"
+                    className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
                   >
                     <span className="text-gray-600 mr-2">&gt;</span>
                     {item.name}
@@ -154,7 +154,7 @@ export default function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-gray-400 hover:text-emerald-400 transition-colors font-mono"
+                    className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
                   >
                     <span className="text-gray-600 mr-2">&gt;</span>
                     {item.name}
@@ -179,11 +179,11 @@ export default function Footer() {
                     href={item.href}
                     className={`text-sm transition-colors font-mono ${
                       item.isAI
-                        ? "text-purple-400 hover:text-purple-300"
-                        : "text-gray-400 hover:text-emerald-400"
+                        ? "text-steel-400 hover:text-steel-300"
+                        : "text-gray-400 hover:text-accent-400"
                     }`}
                   >
-                    <span className={item.isAI ? "text-purple-600 mr-2" : "text-gray-600 mr-2"}>&gt;</span>
+                    <span className={item.isAI ? "text-steel-600 mr-2" : "text-gray-600 mr-2"}>&gt;</span>
                     {item.name}
                   </Link>
                 </li>
@@ -197,7 +197,7 @@ export default function Footer() {
               </h3>
               <a
                 href="mailto:info@servicevision.io"
-                className="text-sm text-gray-400 hover:text-emerald-400 transition-colors font-mono"
+                className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
               >
                 info@servicevision.io
               </a>
@@ -209,7 +209,7 @@ export default function Footer() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-sm text-gray-400 hover:text-emerald-400 transition-colors font-mono"
+                  className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -232,7 +232,7 @@ export default function Footer() {
               </p>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-500 font-mono">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
               <span>10% of profits donated to tech-for-good orgs</span>
             </div>
           </div>

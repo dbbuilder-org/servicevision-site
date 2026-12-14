@@ -21,7 +21,7 @@ export default function EraBanner() {
           <span className="text-white font-semibold">empowered by AI</span>.
         </p>
 
-        <div className="font-mono text-sm text-emerald-400 mb-8">
+        <div className="font-mono text-sm text-accent-400 mb-8">
           That&apos;s the ServiceVision advantage.
         </div>
 
@@ -34,7 +34,7 @@ export default function EraBanner() {
           </Link>
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium hover:border-emerald-400 hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center gap-2 border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium hover:border-accent-400 hover:text-accent-400 transition-colors"
           >
             See Our Work
           </Link>
