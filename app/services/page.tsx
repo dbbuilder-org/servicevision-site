@@ -27,7 +27,6 @@ const services = [
     title: "Enterprise AI Solutions",
     description: "AI implementations built for regulated industries. We understand SOC 2, HIPAA, and the audits that come with them.",
     features: [
-      "Dedicated compliance review process",
       "Human-in-the-loop AI design",
       "Audit trail and explainability built in",
       "Executive stakeholder communication",
@@ -246,7 +245,6 @@ const wizardSteps = [
       heading: "Enterprise AI Solutions",
       description: "AI implementations built for regulated industries. We understand SOC 2, HIPAA, and the audits that come with them.",
       details: [
-        "Dedicated compliance review process",
         "Human-in-the-loop AI design",
         "Audit trail and explainability built in",
         "Executive stakeholder communication",

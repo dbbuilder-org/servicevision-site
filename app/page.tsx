@@ -21,7 +21,7 @@ const services = [
   {
     name: "enterprise_ai",
     title: "Enterprise AI",
-    description: "Custom AI solutions with enterprise-grade compliance. SOC 2, HIPAA, audit trails built in.",
+    description: "Custom AI solutions for regulated industries, with audit trails and access controls designed in.",
     status: "ACTIVE",
     tag: "ENTERPRISE",
   },
@@ -39,7 +39,7 @@ const capabilities = [
   { cmd: "compliance_automation", desc: "Compliant automation for regulated industries" },
   { cmd: "predictive_analytics", desc: "Predictive analytics with auditable results" },
   { cmd: "conversational_ai", desc: "Conversational AI reviewed by real engineers" },
-  { cmd: "document_processing", desc: "Document processing with accuracy guarantees" },
+  { cmd: "document_processing", desc: "Document processing with measured accuracy" },
   { cmd: "risk_assessment", desc: "AI features designed for your risk tolerance" },
 ];
 
@@ -58,7 +58,7 @@ const questionsAndAnswers = [
   },
   {
     q: "Can we deliver quickly and stay compliant?",
-    a: "Yes. We build compliance in from day one—SOC 2, HIPAA, audit trails. Speed and compliance aren't trade-offs when you plan for both."
+    a: "Yes. We design for your compliance requirements from day one: audit trails, access controls, data governance. Speed and compliance aren't trade-offs when you plan for both."
   },
   {
     q: "Who is accountable when something goes wrong?",

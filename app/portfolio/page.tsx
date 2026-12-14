@@ -431,10 +431,6 @@ function RetroPortfolio() {
                     <strong>98%</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Compliance Rate:</span>
-                    <strong>100%</strong>
-                  </div>
-                  <div className="flex justify-between">
                     <span>Profit to Charity:</span>
                     <strong>25%</strong>
                   </div>

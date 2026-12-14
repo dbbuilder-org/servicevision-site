@@ -944,8 +944,8 @@ export default function AIPage() {
                   </p>
 
                   <p>
-                    <span className="text-white font-medium">Compliance by design.</span> SOC 2, HIPAA,
-                    FERPA, PCI-DSS—we build audit trails, access controls, and data governance into
+                    <span className="text-white font-medium">Compliance by design.</span> Your SOC 2, HIPAA,
+                    FERPA or PCI-DSS obligations shape the design: we build audit trails, access controls, and data governance into
                     the architecture from day one. Not bolted on after the auditors call.
                   </p>
 
