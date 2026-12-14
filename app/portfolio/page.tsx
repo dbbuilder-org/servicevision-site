@@ -42,7 +42,7 @@ const ndaProjects = [
     id: "healthcare_01",
     industry: "Healthcare",
     type: "AI Integration",
-    description: "HIPAA-compliant patient data analysis platform",
+    description: "Patient data analysis platform",
     outcome: "40% reduction in processing time",
   },
   {
@@ -92,7 +92,7 @@ function ModernPortfolio() {
             { label: "Years Experience", value: "25+" },
             { label: "Projects Completed", value: "150+" },
             { label: "Client Satisfaction", value: "98%" },
-            { label: "Profit to Charity", value: "25%" },
+            { label: "Profit to Charity", value: "10%" },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -432,7 +432,7 @@ function RetroPortfolio() {
                   </div>
                   <div className="flex justify-between">
                     <span>Profit to Charity:</span>
-                    <strong>25%</strong>
+                    <strong>10%</strong>
                   </div>
                 </div>
               </div>
@@ -445,17 +445,9 @@ function RetroPortfolio() {
               </div>
               <div className="dotcom-content">
                 <div className="space-y-3 text-[10px]">
-                  <div className="border-b border-[#eeeeee] pb-2">
+                  <div>
                     <div className="text-[#003399] font-bold">★ TechStartupCEO</div>
                     <div className="text-gray-600">They actually pick up the phone! 10/10</div>
-                  </div>
-                  <div className="border-b border-[#eeeeee] pb-2">
-                    <div className="text-[#003399] font-bold">★ EnterpriseArch</div>
-                    <div className="text-gray-600">Compliance? Sorted. AI? Brilliant.</div>
-                  </div>
-                  <div>
-                    <div className="text-[#003399] font-bold">★ HealthTechPM</div>
-                    <div className="text-gray-600">HIPAA compliant AND user-friendly!</div>
                   </div>
                 </div>
                 <Link href="/contact" className="dotcom-button block text-center mt-3">
