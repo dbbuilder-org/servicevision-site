@@ -80,13 +80,13 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <p className="text-[11px] text-gray-600 font-mono mb-2">
+          <p className="text-[11px] text-gray-400 font-mono mb-2">
             built on the Vision Data Platform
           </p>
-          <p className="text-xs text-gray-600 font-mono">
+          <p className="text-xs text-gray-400 font-mono">
             &copy; {new Date().getFullYear()} ServiceVision
           </p>
-          <p className="mt-1 text-[11px] text-gray-600 font-mono">
+          <p className="mt-1 text-[11px] text-gray-400 font-mono">
             A division of the DBBuilder constellation by Vision Companies
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function Footer() {
       {/* ===== DESKTOP FOOTER (md+) ===== */}
       <div className="hidden md:block mx-auto max-w-7xl px-6 py-16 lg:px-8">
         {/* Terminal-style header */}
-        <div className="font-mono text-sm text-gray-500 mb-12">
+        <div className="font-mono text-sm text-gray-400 mb-12">
           <span className="text-accent-400">$</span> cat footer.txt
         </div>
 
@@ -111,13 +111,13 @@ export default function Footer() {
             <p className="mt-4 text-sm text-gray-400 max-w-md leading-relaxed">
               AI-powered software development with the high-touch, compliance-first service you deserve.
             </p>
-            <div className="mt-6 font-mono text-xs text-gray-500">
+            <div className="mt-6 font-mono text-xs text-gray-400">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
                 <span>status: online</span>
               </div>
-              <p className="mt-3 text-gray-600">
-                <span className="text-gray-500">&gt;</span> built on the Vision Data Platform
+              <p className="mt-3 text-gray-400">
+                <span className="text-gray-400">&gt;</span> built on the Vision Data Platform
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function Footer() {
                     href={item.href}
                     className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
                   >
-                    <span className="text-gray-600 mr-2">&gt;</span>
+                    <span className="text-gray-400 mr-2">&gt;</span>
                     {item.name}
                   </Link>
                 </li>
@@ -156,13 +156,13 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="text-sm text-gray-400 hover:text-accent-400 transition-colors font-mono"
                   >
-                    <span className="text-gray-600 mr-2">&gt;</span>
+                    <span className="text-gray-400 mr-2">&gt;</span>
                     {item.name}
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-xs text-gray-600 font-mono leading-relaxed">
+            <p className="mt-6 text-xs text-gray-400 font-mono leading-relaxed">
               Four Stars. One Constellation.
             </p>
           </div>
@@ -183,7 +183,7 @@ export default function Footer() {
                         : "text-gray-400 hover:text-accent-400"
                     }`}
                   >
-                    <span className={item.isAI ? "text-steel-600 mr-2" : "text-gray-600 mr-2"}>&gt;</span>
+                    <span className={item.isAI ? "text-steel-600 mr-2" : "text-gray-400 mr-2"}>&gt;</span>
                     {item.name}
                   </Link>
                 </li>
@@ -224,14 +224,14 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-[#2a2a2a]">
           <div className="flex flex-row items-center justify-between gap-4">
             <div>
-              <p className="text-sm text-gray-500 font-mono">
+              <p className="text-sm text-gray-400 font-mono">
                 &copy; {new Date().getFullYear()} ServiceVision. All rights reserved.
               </p>
-              <p className="mt-1 text-xs text-gray-600 font-mono">
+              <p className="mt-1 text-xs text-gray-400 font-mono">
                 A division of the DBBuilder constellation by Vision Companies &middot; Est. 2001 &middot; 25 years
               </p>
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-500 font-mono">
+            <div className="flex items-center gap-2 text-sm text-gray-400 font-mono">
               <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
               <span>10% of profits donated to tech-for-good orgs</span>
             </div>
@@ -239,7 +239,7 @@ export default function Footer() {
         </div>
 
         {/* ASCII art decoration */}
-        <div className="mt-8 text-center font-mono text-[10px] text-gray-700 leading-none">
+        <div className="mt-8 text-center font-mono text-[10px] text-gray-400 leading-none">
           <pre>{`
     ╔══════════════════════════════════════════════════════╗
     ║  Built with care. Powered by AI. Guided by humans.  ║

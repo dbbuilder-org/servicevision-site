@@ -2,8 +2,8 @@
 
 @theme inline {
   /* Terminal Theme: Dark with phosphor green accents */
-  --color-primary: #7FC062;
-  --color-primary-dark: #6FA358;
+  --color-primary: #2E6C00;
+  --color-primary-dark: #245502;
   --color-primary-light: #DAF2D1;
 
   /* Secondary: Amber for warnings/highlights */
@@ -938,7 +938,7 @@ html {
 }
 
 .blog-content a {
-  color: #10b981;
+  color: #2E6C00;
   text-decoration: underline;
 }
 
@@ -961,7 +961,7 @@ html {
 .blog-content ol { list-style-type: decimal; }
 
 .blog-content blockquote {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid #2E6C00;
   padding-left: 1em;
   margin: 1.5em 0;
   color: #4b5563;

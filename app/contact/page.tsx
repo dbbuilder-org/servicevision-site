@@ -101,7 +101,7 @@ function ModernContact() {
             <div className="bg-[#111] border border-[#333] rounded-lg p-4 space-y-3">
               {/* To field - read only */}
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">To</label>
+                <label className="block text-xs font-medium text-gray-400 mb-1">To</label>
                 <div className="px-3 py-2 bg-[#0a0a0a] border border-[#333] rounded text-accent-400 font-mono text-sm">
                   info@servicevision.io
                 </div>
@@ -110,7 +110,7 @@ function ModernContact() {
               {/* Name & Email row */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1">Your Name</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1">Your Name</label>
                   <input
                     type="text"
                     required
@@ -121,7 +121,7 @@ function ModernContact() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1">Your Email</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1">Your Email</label>
                   <input
                     type="email"
                     required
@@ -136,7 +136,7 @@ function ModernContact() {
               {/* Phone & Company row */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1">Phone</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1">Phone</label>
                   <input
                     type="tel"
                     value={formData.phone}
@@ -146,7 +146,7 @@ function ModernContact() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1">Company</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1">Company</label>
                   <input
                     type="text"
                     value={formData.company}
@@ -159,7 +159,7 @@ function ModernContact() {
 
               {/* Subject */}
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Subject</label>
+                <label className="block text-xs font-medium text-gray-400 mb-1">Subject</label>
                 <input
                   type="text"
                   required
@@ -172,7 +172,7 @@ function ModernContact() {
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Message</label>
+                <label className="block text-xs font-medium text-gray-400 mb-1">Message</label>
                 <textarea
                   required
                   rows={4}
@@ -222,9 +222,9 @@ function ModernContact() {
             >
               info@servicevision.io
             </a>
-            <span className="hidden sm:inline text-gray-600">•</span>
+            <span className="hidden sm:inline text-gray-400">•</span>
             <span>Seattle, WA</span>
-            <span className="hidden sm:inline text-gray-600">•</span>
+            <span className="hidden sm:inline text-gray-400">•</span>
             <span>24hr response time</span>
           </div>
         </div>

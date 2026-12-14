@@ -880,7 +880,7 @@ export default function AIPage() {
           {/* What We Build */}
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="font-mono text-xs text-gray-600 mb-2">
+              <div className="font-mono text-xs text-gray-400 mb-2">
                 <span className="text-steel-400">~/capabilities</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
@@ -965,7 +965,7 @@ export default function AIPage() {
           {/* Common Challenges */}
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="font-mono text-xs text-gray-600 mb-2">
+              <div className="font-mono text-xs text-gray-400 mb-2">
                 <span className="text-steel-400">~/use_cases</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
@@ -989,7 +989,7 @@ export default function AIPage() {
               {expandedSections['challenges'] && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Operations & Support</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Operations & Support</div>
                     <div className="flex flex-wrap gap-2">
                       {useCaseBlocks.slice(0, 4).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -997,7 +997,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Development & Architecture</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Development & Architecture</div>
                     <div className="flex flex-wrap gap-2">
                       {useCaseBlocks.slice(4, 8).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1005,7 +1005,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Business Intelligence</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Business Intelligence</div>
                     <div className="flex flex-wrap gap-2">
                       {useCaseBlocks.slice(8, 12).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1013,7 +1013,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Data & Integrations</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Data & Integrations</div>
                     <div className="flex flex-wrap gap-2">
                       {useCaseBlocks.slice(12).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1028,7 +1028,7 @@ export default function AIPage() {
           {/* Tech Stack */}
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="font-mono text-xs text-gray-600 mb-2">
+              <div className="font-mono text-xs text-gray-400 mb-2">
                 <span className="text-steel-400">~/stack</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
@@ -1051,7 +1051,7 @@ export default function AIPage() {
               {expandedSections['stack'] && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Frontend</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Frontend</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(0, 3).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1059,7 +1059,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Backend</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Backend</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(3, 6).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1067,7 +1067,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Relational Databases</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Relational Databases</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(6, 10).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1075,7 +1075,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Vector Databases</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Vector Databases</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(10, 13).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1083,7 +1083,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Document & Cache</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Document & Cache</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(13, 16).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1091,7 +1091,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Cloud Platforms</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Cloud Platforms</div>
                     <div className="flex flex-wrap gap-2">
                       {techStackBlocks.slice(16, 21).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1106,7 +1106,7 @@ export default function AIPage() {
           {/* Best of Breed Integrations */}
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="font-mono text-xs text-gray-600 mb-2">
+              <div className="font-mono text-xs text-gray-400 mb-2">
                 <span className="text-steel-400">~/integrations</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
@@ -1129,7 +1129,7 @@ export default function AIPage() {
               {expandedSections['integrations'] && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Hosting & Edge</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Hosting & Edge</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(0, 3).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1137,7 +1137,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Auth & Identity</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Auth & Identity</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(3, 6).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1145,7 +1145,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Email & Payments</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Email & Payments</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(6, 8).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1153,7 +1153,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Monitoring & Analytics</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Monitoring & Analytics</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(8, 10).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1161,7 +1161,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// AI Providers</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// AI Providers</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(11, 14).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1169,7 +1169,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// AI Frameworks & Mobile</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// AI Frameworks & Mobile</div>
                     <div className="flex flex-wrap gap-2">
                       {integrationBlocks.slice(10, 11).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1187,7 +1187,7 @@ export default function AIPage() {
           {/* Compliance */}
           <section className="py-12 border-b border-[#2a2a2a]">
             <div className="mx-auto max-w-4xl px-6">
-              <div className="font-mono text-xs text-gray-600 mb-2">
+              <div className="font-mono text-xs text-gray-400 mb-2">
                 <span className="text-accent-400">~/compliance</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-4">
@@ -1210,7 +1210,7 @@ export default function AIPage() {
               {expandedSections['compliance'] && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Industry Standards</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Industry Standards</div>
                     <div className="flex flex-wrap gap-2">
                       {complianceBlocks.slice(0, 4).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1218,7 +1218,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// Privacy Regulations</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// Privacy Regulations</div>
                     <div className="flex flex-wrap gap-2">
                       {complianceBlocks.slice(4, 6).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1226,7 +1226,7 @@ export default function AIPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-500 font-mono mb-2">// AI Governance</div>
+                    <div className="text-xs text-gray-400 font-mono mb-2">// AI Governance</div>
                     <div className="flex flex-wrap gap-2">
                       {complianceBlocks.slice(6, 9).map((block) => (
                         <CompactBlock key={block.id} block={block} />
@@ -1297,21 +1297,21 @@ export default function AIPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={clearChat}
-                    className="text-gray-500 hover:text-white p-1 rounded transition-colors text-[10px] font-mono"
+                    className="text-gray-400 hover:text-white p-1 rounded transition-colors text-[10px] font-mono"
                     title="Clear chat"
                   >
                     [CLR]
                   </button>
                   <button
                     onClick={() => setSidebarCollapsed(true)}
-                    className="text-gray-500 hover:text-white p-1 rounded transition-colors lg:block hidden"
+                    className="text-gray-400 hover:text-white p-1 rounded transition-colors lg:block hidden"
                     title="Collapse"
                   >
                     <span className="text-sm">›</span>
                   </button>
                   <button
                     onClick={() => setSidebarOpen(false)}
-                    className="text-gray-500 hover:text-white p-1 rounded transition-colors lg:hidden"
+                    className="text-gray-400 hover:text-white p-1 rounded transition-colors lg:hidden"
                     title="Close"
                   >
                     ×
@@ -1322,7 +1322,7 @@ export default function AIPage() {
             {sidebarCollapsed && (
               <button
                 onClick={() => setSidebarCollapsed(false)}
-                className="w-full h-full flex items-center justify-center text-gray-500 hover:text-steel-400 transition-colors"
+                className="w-full h-full flex items-center justify-center text-gray-400 hover:text-steel-400 transition-colors"
                 title="Expand"
               >
                 <span className="text-sm">‹</span>
@@ -1334,7 +1334,7 @@ export default function AIPage() {
             <>
               {/* Guided Prompts at top of sidebar */}
               <div className="p-3 border-b border-[#2a2a2a] bg-[#0a0a0a]">
-                <div className="text-[10px] text-gray-500 font-mono mb-2">Start a conversation:</div>
+                <div className="text-[10px] text-gray-400 font-mono mb-2">Start a conversation:</div>
                 <div className="grid grid-cols-2 gap-1">
                   {guidedPrompts.map((block) => (
                     <button
@@ -1414,7 +1414,7 @@ export default function AIPage() {
                       <div className="rounded-lg px-3 py-2 bg-[#151515] border border-[#2a2a2a]">
                         <div className="flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 bg-steel-400 rounded-full animate-pulse" />
-                          <span className="font-mono text-[9px] text-gray-500">thinking...</span>
+                          <span className="font-mono text-[9px] text-gray-400">thinking...</span>
                         </div>
                       </div>
                     </div>
@@ -1477,13 +1477,13 @@ export default function AIPage() {
           <div className="bg-[#111] border-b border-[#333] px-4 py-2 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <span className="text-accent-400 font-mono text-sm">SERVICEVISION ARCADE</span>
-              <span className="text-gray-600 font-mono text-xs">// The Silicon Frontier</span>
+              <span className="text-gray-400 font-mono text-xs">// The Silicon Frontier</span>
             </div>
             <button
               onClick={() => setShowAdventure(false)}
               className="text-gray-400 hover:text-white transition-colors font-mono text-sm flex items-center gap-2"
             >
-              <span className="text-xs text-gray-600">[ESC]</span>
+              <span className="text-xs text-gray-400">[ESC]</span>
               Close
             </button>
           </div>
@@ -1495,7 +1495,7 @@ export default function AIPage() {
             />
           </div>
           <div className="bg-[#111] border-t border-[#333] px-4 py-2 text-center shrink-0">
-            <span className="text-gray-500 font-mono text-xs">
+            <span className="text-gray-400 font-mono text-xs">
               Type commands like LOOK, GO NORTH, TAKE item, TALK person • ESC to exit
             </span>
           </div>

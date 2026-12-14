@@ -114,7 +114,7 @@ export default function Header() {
               href="/contact"
               className={`rounded-md text-sm px-4 py-2 font-medium border transition-colors ${
                 pathname === "/contact"
-                  ? "bg-accent-500 border-accent-500 text-white"
+                  ? "bg-accent-600 border-accent-600 text-white"
                   : "btn-retro"
               }`}
             >
@@ -170,7 +170,7 @@ export default function Header() {
                   href="/contact"
                   className={`rounded-md text-sm px-4 py-3 flex-1 text-center font-medium border transition-colors ${
                     pathname === "/contact"
-                      ? "bg-accent-500 border-accent-500 text-white"
+                      ? "bg-accent-600 border-accent-600 text-white"
                       : "btn-retro"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}

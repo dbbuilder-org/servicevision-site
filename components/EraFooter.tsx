@@ -57,7 +57,7 @@ export default function EraFooter() {
                     transition-all duration-200 group
                     ${isActive
                       ? "text-white"
-                      : "text-gray-500 hover:text-gray-300"
+                      : "text-gray-400 hover:text-gray-300"
                     }
                   `}
                 >
@@ -75,7 +75,7 @@ export default function EraFooter() {
                   <span className={`relative font-mono text-[10px] sm:text-sm font-bold ${isActive ? "text-white" : ""}`}>
                     {era.name}
                   </span>
-                  <span className={`relative text-[8px] sm:text-[9px] font-mono ${isActive ? "text-white/70" : "text-gray-600"}`}>
+                  <span className={`relative text-[8px] sm:text-[9px] font-mono ${isActive ? "text-white/70" : "text-gray-400"}`}>
                     {era.year}
                   </span>
                 </Link>

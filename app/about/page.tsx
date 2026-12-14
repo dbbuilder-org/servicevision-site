@@ -32,7 +32,7 @@ function ModernAbout() {
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
               <div className="text-3xl font-bold text-accent-400">{stat.value}</div>
-              <div className="text-sm text-gray-500 mt-1 uppercase tracking-wider">{stat.label}</div>
+              <div className="text-sm text-gray-400 mt-1 uppercase tracking-wider">{stat.label}</div>
             </div>
           ))}
         </div>
