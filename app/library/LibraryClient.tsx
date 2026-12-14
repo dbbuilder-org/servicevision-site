@@ -146,26 +146,6 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
           )}
         </div>
 
-        {/* Free Tool Banner */}
-        <div className="mt-8 bg-gradient-to-r from-steel-500/10 to-steel-500/10 border border-steel-500/20 rounded-xl p-6">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <span className="text-xs font-medium text-steel-400 uppercase tracking-wider">Free Tool</span>
-              <h3 className="text-xl font-bold text-white mt-1">Markdown Editor</h3>
-              <p className="text-gray-400 text-sm mt-1">Visual-first markdown editing. No account required.</p>
-            </div>
-            <Link
-              href="/md"
-              className="inline-flex items-center gap-2 bg-steel-600 hover:bg-steel-700 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
-            >
-              Try Editor
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-
         {/* CTA */}
         <div className="mt-8 text-center bg-[#111] border border-[#222] rounded-xl p-8">
           <h3 className="text-xl font-semibold text-white mb-2">Want insights tailored to your project?</h3>
@@ -327,23 +307,6 @@ function RetroLibrary({ articles, categories }: LibraryClientProps) {
               </Link>
             ))
           )}
-        </div>
-
-        {/* Tool Card */}
-        <div className="mt-6 rounded-2xl p-5" style={{ background: "linear-gradient(135deg, #5e5ce6, #bf5af2)", boxShadow: "0 4px 20px rgba(94, 92, 230, 0.3)" }}>
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">Free Tool</div>
-              <h3 className="text-lg font-bold text-white">Markdown Editor</h3>
-              <p className="text-white/70 text-sm">Visual-first editing</p>
-            </div>
-            <Link
-              href="/md"
-              className="bg-white text-[#5e5ce6] px-4 py-2 rounded-full font-semibold text-sm"
-            >
-              Open
-            </Link>
-          </div>
         </div>
 
         {/* Bottom CTA */}
