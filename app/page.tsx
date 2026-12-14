@@ -476,6 +476,7 @@ export default function Home() {
           <div className="max-w-4xl">
             {/* Part 1: "You have the questions..." */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
+              <span className="sr-only">ServiceVision AI: enterprise software and AI solutions. </span>
               You have the questions...
             </h1>
 

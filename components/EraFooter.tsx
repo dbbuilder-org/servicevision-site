@@ -33,13 +33,15 @@ export default function EraFooter() {
           {/* Left: Tagline link */}
           <Link
             href="/blog/what-40-years-of-computing-taught-us"
+            aria-label="What 40 years of computing has taught us"
             className="font-mono text-xs sm:text-sm text-steel-400 hover:text-steel-300 transition-colors flex items-center gap-1.5"
           >
             <svg className="w-3 h-3 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
             </svg>
-            Multiply what matters, <em className="italic">and always has...</em>
+            <span className="lg:hidden whitespace-nowrap">40 years</span>
+            <span className="hidden lg:inline">What 40 years of computing has taught us</span>
           </Link>
 
           {/* Center: Era navigation */}
