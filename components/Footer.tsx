@@ -59,7 +59,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">
-            AI-powered software development with the high-touch, compliance-first service you deserve.
+            AI-powered software development with the high-touch service you deserve.
           </p>
           <span className="inline-flex items-center gap-2 text-accent-400 text-sm font-medium">
             <span className="w-2 h-2 bg-accent-400 rounded-full animate-pulse" />
@@ -109,7 +109,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-gray-400 max-w-md leading-relaxed">
-              AI-powered software development with the high-touch, compliance-first service you deserve.
+              AI-powered software development with the high-touch service you deserve.
             </p>
             <div className="mt-6 font-mono text-xs text-gray-500">
               <div className="flex items-center gap-2">

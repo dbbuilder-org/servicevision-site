@@ -23,12 +23,11 @@ function ModernAbout() {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-3 gap-4">
           {[
             { value: "25+", label: "Years" },
             { value: "150+", label: "Projects" },
             { value: "24hr", label: "Response" },
-            { value: "100%", label: "Compliance" },
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
               <div className="text-3xl font-bold text-accent-400">{stat.value}</div>
@@ -65,7 +64,7 @@ function ModernAbout() {
                 </svg>
               ),
               title: "Compliance First",
-              desc: "SOC 2, HIPAA, audit trails - compliance isn't an afterthought, it's where we start.",
+              desc: "Audit trails, access controls and data governance go into the architecture from day one, not after the audit.",
             },
             {
               icon: (
@@ -113,7 +112,7 @@ function ModernAbout() {
         {/* Impact Section */}
         <div className="bg-gradient-to-r from-accent-500/10 to-accent-500/10 border border-accent-500/20 rounded-xl p-8">
           <div className="flex items-center gap-6 flex-wrap">
-            <div className="text-5xl font-bold text-accent-400">25%</div>
+            <div className="text-5xl font-bold text-accent-400">10%</div>
             <div>
               <div className="text-white font-semibold mb-1">Of Profits Donated</div>
               <p className="text-gray-400 text-sm">
@@ -215,13 +214,9 @@ function RetroAbout() {
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Client Satisfaction</td>
                   <td className="py-3 px-4 text-[#003366] font-bold">98%</td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr>
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Response Time</td>
                   <td className="py-3 px-4 text-[#003366] font-bold">24 Hours</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Compliance Rate</td>
-                  <td className="py-3 px-4 text-[#003366] font-bold">100%</td>
                 </tr>
               </tbody>
             </table>
@@ -236,8 +231,7 @@ function RetroAbout() {
             </div>
             <div className="p-4">
               <p className="text-gray-700 text-sm leading-relaxed" style={{ fontFamily: "Georgia, serif" }}>
-                To deliver exceptional software solutions that drive business value, while maintaining
-                the highest standards of quality, security, and compliance. We believe technology
+                To deliver exceptional software solutions that drive business value. We believe technology
                 should empower people, not replace them.
               </p>
             </div>
@@ -264,7 +258,7 @@ function RetroAbout() {
             <h2 className="font-bold text-white">Corporate Social Responsibility</h2>
           </div>
           <div className="p-6 text-center">
-            <div className="text-5xl font-bold text-[#990099] mb-2">25%</div>
+            <div className="text-5xl font-bold text-[#990099] mb-2">10%</div>
             <p className="text-gray-700 font-semibold mb-2">Of Profits Donated to Charity</p>
             <p className="text-gray-600 text-sm">
               Supporting organizations that use technology for education, healthcare, and environmental causes.

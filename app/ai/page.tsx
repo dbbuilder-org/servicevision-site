@@ -573,35 +573,35 @@ const complianceBlocks: BuildingBlock[] = [
   {
     id: "soc2",
     code: "SOC2",
-    title: "SOC 2 Ready",
+    title: "SOC 2",
     prompt: "We need SOC 2 compliance for our AI systems. What controls and documentation do we need?",
     category: "compliance",
   },
   {
     id: "hipaa",
     code: "HIPAA",
-    title: "HIPAA Compliant",
+    title: "HIPAA",
     prompt: "We're in healthcare. How do we implement AI while maintaining HIPAA compliance?",
     category: "compliance",
   },
   {
     id: "ferpa",
     code: "FERPA",
-    title: "FERPA Compliant",
+    title: "FERPA",
     prompt: "We're in education. How do we implement AI while protecting student data under FERPA?",
     category: "compliance",
   },
   {
     id: "gdpr",
     code: "GDPR",
-    title: "GDPR Compliant",
+    title: "GDPR",
     prompt: "We have EU customers. How do we build AI systems that comply with GDPR requirements for data protection and privacy?",
     category: "compliance",
   },
   {
     id: "pci-dss",
     code: "PCI",
-    title: "PCI-DSS Ready",
+    title: "PCI-DSS",
     prompt: "We process payments. How do we implement AI while maintaining PCI-DSS compliance for cardholder data?",
     category: "compliance",
   },
@@ -944,8 +944,8 @@ export default function AIPage() {
                   </p>
 
                   <p>
-                    <span className="text-white font-medium">Compliance by design.</span> SOC 2, HIPAA,
-                    FERPA, PCI-DSS—we build audit trails, access controls, and data governance into
+                    <span className="text-white font-medium">Compliance by design.</span> Your SOC 2, HIPAA,
+                    FERPA or PCI-DSS obligations shape the design: we build audit trails, access controls, and data governance into
                     the architecture from day one. Not bolted on after the auditors call.
                   </p>
 
