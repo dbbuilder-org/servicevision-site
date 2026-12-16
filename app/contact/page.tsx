@@ -76,7 +76,7 @@ function ModernContact() {
             Get in Touch
           </h1>
           <p className="text-gray-400 text-sm">
-            We&apos;ll get back to you within 24 hours.
+            We&apos;ll get back to you soon.
           </p>
         </div>
 
@@ -224,8 +224,6 @@ function ModernContact() {
             </a>
             <span className="hidden sm:inline text-gray-400">•</span>
             <span>Seattle, WA</span>
-            <span className="hidden sm:inline text-gray-400">•</span>
-            <span>24hr response time</span>
           </div>
         </div>
       </div>
@@ -327,9 +325,6 @@ function RetroContact() {
                 <div className="text-xs text-[#666] italic">
                   We&apos;re online now!
                 </div>
-                <div className="text-[10px] text-[#888] mt-1">
-                  Response time: ~4 hours
-                </div>
               </div>
             </div>
           )}
@@ -359,7 +354,7 @@ function RetroContact() {
                 <div className="bg-[#ffffd4] border border-[#000080] p-4 inline-block">
                   <h2 className="text-lg font-bold text-[#000080] mb-2">You&apos;ve Got Mail!</h2>
                   <p className="text-sm text-[#333]">Your message has been sent successfully.</p>
-                  <p className="text-xs text-[#666] mt-2">We&apos;ll respond within 24 hours.</p>
+                  <p className="text-xs text-[#666] mt-2">We&apos;ll be in touch soon.</p>
                 </div>
                 <div className="mt-4">
                   <button

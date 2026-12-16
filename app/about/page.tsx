@@ -23,11 +23,10 @@ function ModernAbout() {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           {[
             { value: "25+", label: "Years" },
             { value: "150+", label: "Projects" },
-            { value: "24hr", label: "Response" },
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
               <div className="text-3xl font-bold text-accent-400">{stat.value}</div>
@@ -72,8 +71,8 @@ function ModernAbout() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               ),
-              title: "Always Available",
-              desc: "24-hour response time. Direct phone and Slack access. You get a person, not a ticket.",
+              title: "Direct Access",
+              desc: "Direct phone and Slack access. You get a person, not a ticket.",
             },
             {
               icon: (
@@ -210,13 +209,9 @@ function RetroAbout() {
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Projects Completed</td>
                   <td className="py-3 px-4 text-[#003366] font-bold">150+</td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr>
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Client Satisfaction</td>
                   <td className="py-3 px-4 text-[#003366] font-bold">98%</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Response Time</td>
-                  <td className="py-3 px-4 text-[#003366] font-bold">24 Hours</td>
                 </tr>
               </tbody>
             </table>
