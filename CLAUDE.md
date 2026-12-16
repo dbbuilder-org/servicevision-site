@@ -16,7 +16,7 @@ No test suite configured.
 
 - **Next.js 16** (App Router, TypeScript)
 - **Tailwind CSS v4** — configured inline in `app/globals.css` (no `tailwind.config.*` file)
-- **Anthropic SDK** — Claude 3.5 Haiku for AI chat (`/api/ai-chat`)
+- **Anthropic SDK** — Claude Haiku 5.5 for AI chat (`/api/ai-chat`)
 - **Resend** — transactional email for contact form (`/api/contact`)
 - **React Email** — email templates in `/emails/`
 - **MDX** — blog posts in `/content/blog/`
@@ -54,7 +54,7 @@ Era state appears to be local to these components; check `EraToggle` for the sou
 
 ### AI Chat (`/api/ai-chat`)
 
-- Model: `claude-3-5-haiku-20241022`, max 500 tokens
+- Model: `claude-haiku-5-5`, max 2048 tokens (it thinks first, and thinking counts toward the limit; the route reads only the text blocks)
 - System prompt positions Claude as a Solutions Architect for ServiceVision
 - Accepts `messages` array for conversation history
 
