@@ -99,7 +99,7 @@ function ModernPortfolio() {
               className="bg-[#111] border border-[#222] rounded-lg p-4 text-center"
             >
               <div className="text-2xl font-bold text-accent-400">{stat.value}</div>
-              <div className="text-xs text-gray-500 mt-1">{stat.label}</div>
+              <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -186,7 +186,7 @@ function ModernPortfolio() {
                         <div className="font-medium text-white">
                           {project.industry} - {project.type}
                         </div>
-                        <div className="text-sm text-gray-500">{project.description}</div>
+                        <div className="text-sm text-gray-400">{project.description}</div>
                       </div>
                     </div>
                     <div className="text-right">

@@ -65,13 +65,13 @@ export default function EraToggle({ beforeYear, beforeLabel, defaultModern = fal
               <p className="text-xs text-gray-400 leading-snug max-w-sm">
                 {showModern
                   ? <><span className="text-steel-400 font-medium">ServiceVision AI accelerates</span> 40 years of design evolution—better solutions, modern best practices.</>
-                  : <><span className="text-white font-bold text-sm">Remember {beforeYear}?</span> <span className="text-gray-500">This is how we built software then.</span></>}
+                  : <><span className="text-white font-bold text-sm">Remember {beforeYear}?</span> <span className="text-gray-400">This is how we built software then.</span></>}
               </p>
             </div>
 
             {/* Center: Toggle */}
             <div className="flex items-center gap-3">
-              <span className={`text-xs sm:text-sm font-mono transition-colors whitespace-nowrap ${!showModern ? "text-white font-semibold" : "text-gray-500"}`}>
+              <span className={`text-xs sm:text-sm font-mono transition-colors whitespace-nowrap ${!showModern ? "text-white font-semibold" : "text-gray-400"}`}>
                 {beforeYear}
               </span>
 
@@ -90,7 +90,7 @@ export default function EraToggle({ beforeYear, beforeLabel, defaultModern = fal
                 />
               </button>
 
-              <span className={`text-xs sm:text-sm font-mono transition-colors whitespace-nowrap ${showModern ? "text-white font-semibold" : "text-gray-500"}`}>
+              <span className={`text-xs sm:text-sm font-mono transition-colors whitespace-nowrap ${showModern ? "text-white font-semibold" : "text-gray-400"}`}>
                 2026
               </span>
             </div>

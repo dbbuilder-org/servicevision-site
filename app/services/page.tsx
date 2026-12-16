@@ -149,7 +149,7 @@ function ModernServices() {
               {/* Expand indicator */}
               <div className="absolute bottom-4 right-4">
                 <svg
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-300 ${
+                  className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${
                     activeService === service.id ? "rotate-180" : ""
                   }`}
                   fill="none"
@@ -171,12 +171,12 @@ function ModernServices() {
             {process.map((item, i) => (
               <div key={item.step} className="relative">
                 <div className="bg-[#111] border border-[#222] rounded-lg p-5 h-full">
-                  <div className="text-3xl font-bold text-accent-500/30 mb-2">{item.step}</div>
+                  <div className="text-3xl font-bold text-accent-500/70 mb-2">{item.step}</div>
                   <h3 className="text-lg font-semibold text-white mb-1">{item.title}</h3>
                   <p className="text-sm text-gray-400">{item.desc}</p>
                 </div>
                 {i < process.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-2 transform -translate-y-1/2 text-gray-600">
+                  <div className="hidden md:block absolute top-1/2 -right-2 transform -translate-y-1/2 text-gray-400">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>

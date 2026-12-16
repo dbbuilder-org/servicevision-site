@@ -132,7 +132,7 @@ export default function EraInfoModal({ eraName, eraYear, showModern, onToggle, f
               </div>
               {/* Compact toggle */}
               <div className="flex items-center gap-2 bg-black/30 rounded-full px-2 py-1 border border-white/5">
-                <span className={`text-[10px] font-mono ${!showModern ? "text-white" : "text-gray-500"}`}>{eraYear}</span>
+                <span className={`text-[10px] font-mono ${!showModern ? "text-white" : "text-gray-400"}`}>{eraYear}</span>
                 <button
                   onClick={onToggle}
                   className="relative w-10 h-5 rounded-full bg-[#1a1a1a] border border-steel-500/50"
@@ -144,7 +144,7 @@ export default function EraInfoModal({ eraName, eraYear, showModern, onToggle, f
                       : "left-0.5 bg-gradient-to-r from-highlight-400 to-orange-500"
                   }`} />
                 </button>
-                <span className={`text-[10px] font-mono ${showModern ? "text-white" : "text-gray-500"}`}>2026</span>
+                <span className={`text-[10px] font-mono ${showModern ? "text-white" : "text-gray-400"}`}>2026</span>
               </div>
             </div>
 
@@ -196,9 +196,9 @@ export default function EraInfoModal({ eraName, eraYear, showModern, onToggle, f
                     <p className="text-[10px] text-steel-400 font-mono">{eraYear}</p>
                   </div>
                 </div>
-                <span className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">Toggle between eras</span>
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">Toggle between eras</span>
                 <div className="flex items-center gap-3 bg-black/30 rounded-full px-4 py-2 border border-white/5">
-                  <span className={`text-sm font-mono transition-colors ${!showModern ? "text-white font-semibold" : "text-gray-500"}`}>
+                  <span className={`text-sm font-mono transition-colors ${!showModern ? "text-white font-semibold" : "text-gray-400"}`}>
                     {eraYear}
                   </span>
                   <button
@@ -214,7 +214,7 @@ export default function EraInfoModal({ eraName, eraYear, showModern, onToggle, f
                       }`}
                     />
                   </button>
-                  <span className={`text-sm font-mono transition-colors ${showModern ? "text-white font-semibold" : "text-gray-500"}`}>
+                  <span className={`text-sm font-mono transition-colors ${showModern ? "text-white font-semibold" : "text-gray-400"}`}>
                     2026
                   </span>
                 </div>
@@ -257,7 +257,7 @@ export default function EraInfoModal({ eraName, eraYear, showModern, onToggle, f
           {/* Close button - top right */}
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 text-gray-500 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
+            className="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
             aria-label="Close"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

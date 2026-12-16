@@ -52,7 +52,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1 relative">
               <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -106,7 +106,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
         {/* Articles Grid */}
         <div className="grid gap-4">
           {filteredArticles.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
+            <div className="text-center py-12 text-gray-400">
               No articles found matching your criteria.
             </div>
           ) : (
@@ -125,14 +125,14 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
                       {article.title}
                     </h3>
                     <p className="text-gray-400 text-sm mb-3">{article.excerpt}</p>
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                    <div className="flex items-center gap-4 text-xs text-gray-400">
                       <span>{article.author}</span>
                       <span>{article.readTime}</span>
                       <span>{article.date}</span>
                     </div>
                   </div>
                   <svg
-                    className="w-5 h-5 text-gray-600 group-hover:text-accent-400 transition-colors shrink-0"
+                    className="w-5 h-5 text-gray-400 group-hover:text-accent-400 transition-colors shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"

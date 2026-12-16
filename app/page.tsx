@@ -481,7 +481,7 @@ export default function Home() {
             </h1>
 
             {/* Parent attribution */}
-            <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
+            <p className="text-xs sm:text-sm text-gray-400 font-mono mb-8">
               <span className="text-accent-400">&gt;</span> A division of the DBBuilder constellation by Vision Companies
             </p>
 
@@ -489,7 +489,7 @@ export default function Home() {
             <div className="terminal-window animate-terminal-glow mb-4">
               <div className="terminal-header">
                 <span className="text-xs text-accent-400 font-mono">SERVICEVISION</span>
-                <span className="text-xs text-gray-600 font-mono ml-auto">v1.0</span>
+                <span className="text-xs text-gray-400 font-mono ml-auto">v1.0</span>
               </div>
 
               <div className="terminal-body">
@@ -506,7 +506,7 @@ export default function Home() {
             {/* Click hint - only show while cycling questions */}
             {!landedOnFinal && (
               <div className="text-center mb-12">
-                <span className="text-gray-500 text-sm font-mono animate-pulse">Click for answers</span>
+                <span className="text-gray-400 text-sm font-mono animate-pulse">Click for answers</span>
               </div>
             )}
 
@@ -564,7 +564,7 @@ export default function Home() {
                         <span className="border-b border-dashed border-highlight-400/50 group-hover:border-highlight-300">Scroll for more answers</span>
                         <span className="text-lg animate-bounce">↓</span>
                       </button>
-                      <span className="text-gray-600 text-xs">↓ or Space</span>
+                      <span className="text-gray-400 text-xs">↓ or Space</span>
                     </div>
                   )}
 
@@ -592,7 +592,7 @@ export default function Home() {
                         {questionsAndAnswers.map((qa, index) => (
                           <div key={index} className="group">
                             <div className="flex items-start gap-2 mb-1">
-                              <span className="text-gray-600 text-xs shrink-0">[{String(index + 1).padStart(2, '0')}]</span>
+                              <span className="text-gray-400 text-xs shrink-0">[{String(index + 1).padStart(2, '0')}]</span>
                               <span className="text-highlight-400 text-sm font-semibold">{qa.q}</span>
                             </div>
                             <div className="pl-8 text-highlight-300/80 text-sm leading-relaxed">
@@ -621,7 +621,7 @@ export default function Home() {
                       <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8">Get to know us.</h3>
                       <div className="bg-[#111] border border-[#333] rounded-lg px-4 py-3 font-mono text-xs sm:text-sm space-y-3">
                         <div className="flex flex-wrap gap-x-3 gap-y-1">
-                          <span className="text-gray-500">GOTO:</span>
+                          <span className="text-gray-400">GOTO:</span>
                           <Link
                             href="/services"
                             className="text-accent-400 hover:text-highlight-400 transition-colors"
@@ -651,7 +651,7 @@ export default function Home() {
                         {/* Do you want to play a game? */}
                         {showGamePrompt && (
                           <div>
-                            <span className="text-gray-500">WOPR&gt;</span>{" "}
+                            <span className="text-gray-400">WOPR&gt;</span>{" "}
                             <span className="text-highlight-400">Do you want to play a game?</span>{" "}
                             <button
                               onClick={handleGameYes}
@@ -702,7 +702,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           {/* Section Header */}
           <div className="mb-16">
-            <div className="font-mono text-sm text-gray-500 mb-4">
+            <div className="font-mono text-sm text-gray-400 mb-4">
               <span className="text-accent-400">~/services</span> $ ls -la
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">
@@ -725,7 +725,7 @@ export default function Home() {
                   <span className="font-mono text-xs text-accent-400 px-2 py-1 bg-accent-400/10 rounded">
                     {service.tag}
                   </span>
-                  <span className="font-mono text-xs text-gray-500">
+                  <span className="font-mono text-xs text-gray-400">
                     [{service.status}]
                   </span>
                 </div>
@@ -738,7 +738,7 @@ export default function Home() {
                   {service.description}
                 </p>
 
-                <div className="font-mono text-xs text-gray-500 group-hover:text-accent-400 transition-colors">
+                <div className="font-mono text-xs text-gray-400 group-hover:text-accent-400 transition-colors">
                   $ cd {service.name} <span className="animate-blink">_</span>
                 </div>
               </Link>
@@ -752,7 +752,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Section Header */}
           <div className="mb-16 text-center">
-            <div className="font-mono text-sm text-gray-500 mb-4">
+            <div className="font-mono text-sm text-gray-400 mb-4">
               <span className="text-highlight-400">root@servicevision</span>:<span className="text-accent-400">~</span># cat capabilities.txt
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">
@@ -767,7 +767,7 @@ export default function Home() {
           <div className="terminal-window max-w-4xl mx-auto">
             <div className="terminal-header">
               <span className="text-xs text-highlight-400 font-mono">CAPABILITIES.SH</span>
-              <span className="text-xs text-gray-600 font-mono ml-auto">running...</span>
+              <span className="text-xs text-gray-400 font-mono ml-auto">running...</span>
             </div>
             <div className="terminal-body space-y-3">
               {capabilities.map((cap, index) => (
@@ -777,13 +777,13 @@ export default function Home() {
                   </span>
                   <div>
                     <span className="text-highlight-400 font-mono text-sm">{cap.cmd}</span>
-                    <span className="text-gray-500 font-mono text-sm"> - </span>
+                    <span className="text-gray-400 font-mono text-sm"> - </span>
                     <span className="text-gray-300 text-sm">{cap.desc}</span>
                   </div>
                 </div>
               ))}
               <div className="pt-4 border-t border-[#2a2a2a]">
-                <span className="text-gray-500 font-mono text-sm">$ </span>
+                <span className="text-gray-400 font-mono text-sm">$ </span>
                 <span className="text-accent-400 font-mono text-sm">Ready to execute</span>
                 <span className="animate-blink ml-1">_</span>
               </div>
@@ -816,7 +816,7 @@ export default function Home() {
               </p>
 
               <div className="font-mono text-sm">
-                <span className="text-gray-500">[LOG] </span>
+                <span className="text-gray-400">[LOG] </span>
                 <span className="text-accent-400">profit_share: </span>
                 <span className="text-white">tech_for_good_orgs</span>
               </div>
@@ -839,7 +839,7 @@ export default function Home() {
       <section className="relative py-24 border-t border-[#2a2a2a]">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="font-mono text-sm text-gray-500 mb-6">
+            <div className="font-mono text-sm text-gray-400 mb-6">
               <span className="text-accent-400">$</span> ready_to_start --mode=conversation
             </div>
 
@@ -868,7 +868,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-12 font-mono text-sm text-gray-500">
+            <div className="mt-12 font-mono text-sm text-gray-400">
               <span className="text-accent-400">status:</span> online |{" "}
               <span className="text-accent-400">response_time:</span> 4hr |{" "}
               <span className="text-accent-400">support:</span> 24/7
