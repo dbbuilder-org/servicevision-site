@@ -8,9 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev      # Start dev server at localhost:3000
 npm run build    # Production build
 npm run lint     # Run ESLint
+npm test         # Vitest (jsdom), tests in __tests__/
 ```
-
-No test suite configured.
 
 ## Stack
 
@@ -32,8 +31,8 @@ All pages use Next.js App Router under `app/`. Most pages are server components;
 |-------|-------|
 | `/` | Home — terminal-style landing, client component |
 | `/ai` | AI capabilities showcase with embedded chat |
-| `/api/ai-chat` | Streams Claude responses; uses conversation history |
-| `/api/contact` | Validates reCAPTCHA v2, sends via Resend |
+| `/api/ai-chat` | Returns one JSON reply (no streaming); uses conversation history |
+| `/api/contact` | Checks reCAPTCHA when a token is sent, emails via Resend |
 | `/blog/[slug]` | MDX blog posts, frontmatter via gray-matter |
 
 ### Design System
@@ -60,15 +59,16 @@ Era state appears to be local to these components; check `EraToggle` for the sou
 
 ### Contact Form (`/api/contact`)
 
-- reCAPTCHA v2 checkbox verification (score threshold ≥ 0.5)
+- reCAPTCHA is verified only when the request carries a token and `RECAPTCHA_SECRET_KEY` is set. The retro contact form and the services wizard send no token, so they skip it
 - Email sent via Resend to `CONTACT_EMAIL` env var
-- Confirmation email sent to submitter using React Email template
+- No confirmation email goes to the submitter
 
 ## Environment Variables
 
 ```
 ANTHROPIC_API_KEY          Claude API
 RESEND_API_KEY             Transactional email
+RESEND_FROM_EMAIL          Sender for contact emails (defaults to Resend's onboarding address)
 CONTACT_EMAIL              Recipient for contact form submissions
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 RECAPTCHA_SECRET_KEY
