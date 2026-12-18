@@ -56,15 +56,21 @@ export async function POST(request: NextRequest) {
     });
 
     const response = await client.messages.create({
-      model: "claude-3-5-haiku-20241022",
-      max_tokens: 500,
+      // claude-3-5-haiku-20241022 was retired on February 19, 2026 and every request failed.
+      // Haiku 5.5 thinks before answering and that counts toward max_tokens, so leave room.
+      model: "claude-haiku-5-5",
+      max_tokens: 2048,
       system: SYSTEM_PROMPT,
       messages: conversationHistory,
     });
 
-    const assistantMessage = response.content[0].type === "text"
-      ? response.content[0].text
-      : "I apologize, but I couldn't generate a response. Please try again.";
+    // The reply can start with thinking blocks, so take the text blocks rather than content[0]
+    const text = response.content
+      .map((block) => (block.type === "text" ? block.text : ""))
+      .join("")
+      .trim();
+    const assistantMessage = text
+      || "I apologize, but I couldn't generate a response. Please try again.";
 
     return NextResponse.json({ message: assistantMessage });
   } catch (error) {
