@@ -86,7 +86,7 @@ const questionsAndAnswers = [
   },
   {
     q: "Who can I call for enterprise-level help?",
-    a: "Your dedicated team lead. Direct line. 4-hour response SLA. We're not a help desk—we're your technical partners."
+    a: "Your dedicated team lead. Direct line. We're not a help desk—we're your technical partners."
   },
   {
     q: "Who treats this project like their own?",
@@ -869,9 +869,7 @@ export default function Home() {
             </div>
 
             <div className="mt-12 font-mono text-sm text-gray-400">
-              <span className="text-accent-400">status:</span> online |{" "}
-              <span className="text-accent-400">response_time:</span> 4hr |{" "}
-              <span className="text-accent-400">support:</span> 24/7
+              <span className="text-accent-400">status:</span> online
             </div>
           </div>
         </div>

@@ -30,7 +30,6 @@ const services = [
       "Human-in-the-loop AI design",
       "Audit trail and explainability built in",
       "Executive stakeholder communication",
-      "On-call support with 4-hour response SLA",
     ],
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -248,7 +247,6 @@ const wizardSteps = [
         "Human-in-the-loop AI design",
         "Audit trail and explainability built in",
         "Executive stakeholder communication",
-        "On-call support with 4-hour response SLA",
       ],
     },
   },
@@ -626,7 +624,7 @@ function RetroServices() {
                   <div className="text-4xl mb-4">✓</div>
                   <h3 className="win95-text-large font-bold mb-2">Message Sent!</h3>
                   <p className="win95-text mb-6">
-                    We&apos;ll be in touch within 4 hours.
+                    We&apos;ll be in touch soon.
                   </p>
                   <button
                     onClick={() => setShowModal(false)}

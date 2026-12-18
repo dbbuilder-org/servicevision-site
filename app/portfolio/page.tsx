@@ -405,9 +405,6 @@ function RetroPortfolio() {
                 <Link href="/contact" className="dotcom-button dotcom-button-primary block">
                   Send Message
                 </Link>
-                <div className="mt-3 text-[10px] text-gray-500">
-                  Response time: ~4 hours
-                </div>
               </div>
             </div>
 
