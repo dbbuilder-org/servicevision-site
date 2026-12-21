@@ -62,7 +62,7 @@ const SVC_SCHEMA = {
       '@type': 'ProfessionalService',
       '@id': 'https://servicevisionai.com/#service',
       name: 'ServiceVision AI',
-      alternateName: ['ServiceVision', 'servicevision.net'],
+      alternateName: 'ServiceVision',
       url: 'https://servicevisionai.com',
       description: 'Full-lifecycle software engineering meets AI. LLM integration, RAG, AI agents, legacy modernization. 25 years, 180+ projects.',
       areaServed: 'US',
@@ -74,7 +74,7 @@ const SVC_SCHEMA = {
       '@id': 'https://servicevisionai.com/#website',
       url: 'https://servicevisionai.com',
       name: 'ServiceVision AI',
-      alternateName: ['ServiceVision', 'servicevision.net'],
+      alternateName: 'ServiceVision',
     },
   ],
 }
