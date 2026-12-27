@@ -10,7 +10,7 @@ describe("HoneypotField", () => {
     const wrapper = container.firstElementChild as HTMLElement;
     expect(wrapper.getAttribute("aria-hidden")).toBe("true");
     expect(wrapper.style.left).toBe("-10000px");
-    expect(ref.current?.name).toBe("website");
+    expect(ref.current?.name).toBe("hp_extra");
     expect(ref.current?.tabIndex).toBe(-1);
     expect(ref.current?.value).toBe("");
   });

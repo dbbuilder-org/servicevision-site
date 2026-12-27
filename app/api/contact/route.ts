@@ -50,14 +50,8 @@ export async function POST(request: Request) {
 
     // A filled hidden field means a bot: report success and send nothing
     if (isHoneypotFilled(body[HONEYPOT_FIELD])) {
+      console.warn("contact: hidden field filled, message dropped");
       return NextResponse.json({ success: true });
-    }
-
-    if (isRateLimited(clientKey(request))) {
-      return NextResponse.json(
-        { error: "Too many messages. Please wait a few minutes and try again." },
-        { status: 429 }
-      );
     }
 
     // Verify reCAPTCHA if token provided and secret key configured
@@ -69,6 +63,14 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+    }
+
+    // Counted only once the message passes validation and reCAPTCHA
+    if (isRateLimited(clientKey(request))) {
+      return NextResponse.json(
+        { error: "Too many messages. Please wait a few minutes and try again." },
+        { status: 429 }
+      );
     }
 
     const resend = getResend();

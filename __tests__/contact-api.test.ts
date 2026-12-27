@@ -199,7 +199,7 @@ describe("POST /api/contact", () => {
 
     it("reports success but sends nothing when the hidden field is filled", async () => {
       const res = await POST(
-        makeRequest({ name: "Bot", email: "bot@example.com", message: "Buy now", website: "http://spam.example" })
+        makeRequest({ name: "Bot", email: "bot@example.com", message: "Buy now", hp_extra: "http://spam.example" })
       );
       expect(res.status).toBe(200);
       expect((await res.json()).success).toBe(true);
@@ -207,7 +207,7 @@ describe("POST /api/contact", () => {
     });
 
     it("sends when the hidden field is empty", async () => {
-      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", website: "" }));
+      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", hp_extra: "" }));
       expect(res.status).toBe(200);
       expect(mockSend).toHaveBeenCalledTimes(1);
     });
@@ -234,6 +234,36 @@ describe("POST /api/contact", () => {
       for (let i = 0; i < 6; i++) {
         await POST(makeRequest({ name: "Jane", email: "not-an-email", message: "Hi" }));
       }
+      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }));
+      expect(res.status).toBe(200);
+    });
+
+    it("keys the limit on Cloudflare's visitor address when present", async () => {
+      const viaCloudflare = (visitor: string) =>
+        new Request("http://localhost/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-real-ip": "172.70.0.1", // the Cloudflare edge, shared by visitors
+            "cf-connecting-ip": visitor,
+          },
+          body: JSON.stringify({ name: "Jane", email: "a@b.com", message: "Hi" }),
+        });
+      for (let i = 0; i < 5; i++) await POST(viaCloudflare("198.51.100.7"));
+      expect((await POST(viaCloudflare("198.51.100.7"))).status).toBe(429);
+      expect((await POST(viaCloudflare("198.51.100.8"))).status).toBe(200);
+    });
+
+    it("doesn't count messages that fail reCAPTCHA", async () => {
+      process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({ json: () => Promise.resolve({ success: false }) })
+      );
+      for (let i = 0; i < 6; i++) {
+        await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "expired" }));
+      }
+      delete process.env.RECAPTCHA_SECRET_KEY;
       const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }));
       expect(res.status).toBe(200);
     });

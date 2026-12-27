@@ -1,11 +1,12 @@
-// Spam guards for /api/contact: a hidden "website" field that only bots fill in,
+// Spam guards for /api/contact: a hidden field that only bots fill in,
 // and a per-visitor sending limit.
 //
 // The limit lives in this server instance's memory. Vercel reuses instances, so it
 // stops bursts from one visitor, but it is not shared across instances or kept
 // across deploys.
 
-export const HONEYPOT_FIELD = "website";
+// A name browsers and password managers don't autofill ("website" is an identity field in some).
+export const HONEYPOT_FIELD = "hp_extra";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -13,10 +14,17 @@ const MAX_TRACKED = 5000;
 
 const sends = new Map<string, number[]>();
 
-/** The visitor's address as Vercel reports it, or "unknown". */
+/**
+ * The visitor's address, or "unknown". The site is proxied through Cloudflare, so
+ * Vercel's x-real-ip and x-forwarded-for hold a Cloudflare address; Cloudflare puts
+ * the visitor's own address in cf-connecting-ip. A request sent straight to Vercel,
+ * bypassing Cloudflare, can set that header itself: it can dodge the limit, as it
+ * could with no limit at all.
+ */
 export function clientKey(request: Request): string {
   const h = request.headers;
   return (
+    h.get("cf-connecting-ip") ||
     h.get("x-real-ip") ||
     h.get("x-forwarded-for")?.split(",")[0].trim() ||
     "unknown"
