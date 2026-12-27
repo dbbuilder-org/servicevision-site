@@ -210,8 +210,8 @@ function RetroAbout() {
                   <td className="py-3 px-4 text-[#003366] font-bold">150+</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Client Satisfaction</td>
-                  <td className="py-3 px-4 text-[#003366] font-bold">98%</td>
+                  <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Client Relationships</td>
+                  <td className="py-3 px-4 text-[#003366] font-bold">Long-term</td>
                 </tr>
               </tbody>
             </table>
