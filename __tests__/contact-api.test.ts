@@ -7,19 +7,21 @@ vi.mock("@/lib/resend", () => ({
 
 import { POST } from "@/app/api/contact/route";
 import { getResend } from "@/lib/resend";
+import { resetRateLimit } from "@/lib/contact-guard";
 
 const mockSend = vi.fn();
 
-function makeRequest(body: Record<string, unknown>) {
+function makeRequest(body: Record<string, unknown>, ip = "203.0.113.1") {
   return new Request("http://localhost/api/contact", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-real-ip": ip },
     body: JSON.stringify(body),
   });
 }
 
 beforeEach(() => {
   vi.clearAllMocks();
+  resetRateLimit();
   vi.mocked(getResend).mockReturnValue({ emails: { send: mockSend } } as never);
   // Default: reCAPTCHA passes
   vi.stubGlobal(
@@ -186,6 +188,67 @@ describe("POST /api/contact", () => {
       expect(res.status).toBe(500);
       const body = await res.json();
       expect(body.error).toMatch(/failed to send/i);
+    });
+  });
+
+  describe("spam guards", () => {
+    beforeEach(() => {
+      delete process.env.RECAPTCHA_SECRET_KEY;
+      mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
+    });
+
+    it("reports success but sends nothing when the hidden field is filled", async () => {
+      const res = await POST(
+        makeRequest({ name: "Bot", email: "bot@example.com", message: "Buy now", website: "http://spam.example" })
+      );
+      expect(res.status).toBe(200);
+      expect((await res.json()).success).toBe(true);
+      expect(mockSend).not.toHaveBeenCalled();
+    });
+
+    it("sends when the hidden field is empty", async () => {
+      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", website: "" }));
+      expect(res.status).toBe(200);
+      expect(mockSend).toHaveBeenCalledTimes(1);
+    });
+
+    it("allows 5 messages per visitor in 10 minutes, then returns 429", async () => {
+      for (let i = 0; i < 5; i++) {
+        const ok = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: `Hi ${i}` }));
+        expect(ok.status).toBe(200);
+      }
+      const limited = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi again" }));
+      expect(limited.status).toBe(429);
+      expect(mockSend).toHaveBeenCalledTimes(5);
+    });
+
+    it("counts each visitor separately", async () => {
+      for (let i = 0; i < 5; i++) {
+        await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }, "203.0.113.1"));
+      }
+      const other = await POST(makeRequest({ name: "Sam", email: "s@b.com", message: "Hi" }, "203.0.113.2"));
+      expect(other.status).toBe(200);
+    });
+
+    it("doesn't count requests that fail validation", async () => {
+      for (let i = 0; i < 6; i++) {
+        await POST(makeRequest({ name: "Jane", email: "not-an-email", message: "Hi" }));
+      }
+      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }));
+      expect(res.status).toBe(200);
+    });
+
+    it("URL-encodes the reCAPTCHA token sent to Google", async () => {
+      process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+      const fetchMock = vi.fn().mockResolvedValue({
+        json: () => Promise.resolve({ success: true, score: 0.9 }),
+      });
+      vi.stubGlobal("fetch", fetchMock);
+      await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "a&secret=x" }));
+      const sent = new URLSearchParams(String(fetchMock.mock.calls[0][1].body));
+      expect(sent.get("response")).toBe("a&secret=x");
+      expect(sent.getAll("secret")).toEqual(["test-secret"]);
+      delete process.env.RECAPTCHA_SECRET_KEY;
     });
   });
 });

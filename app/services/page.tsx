@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import EraToggle from "@/components/EraToggle";
+import HoneypotField from "@/components/HoneypotField";
 
 const services = [
   {
@@ -315,6 +316,7 @@ function RetroServices() {
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({ message: "", email: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Easter egg states
@@ -399,6 +401,7 @@ function RetroServices() {
           name: "Services Wizard Inquiry",
           email: formData.email,
           message: `What can we help you deliver?\n\n${formData.message}`,
+          website: honeypotRef.current?.value ?? "",
         }),
       });
 
@@ -665,6 +668,8 @@ function RetroServices() {
                       />
                     </div>
                   </div>
+
+                  <HoneypotField ref={honeypotRef} />
 
                   <div className="win95-divider" />
 
