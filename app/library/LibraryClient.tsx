@@ -88,7 +88,7 @@ function ModernLibrary({ articles, categories }: LibraryClientProps) {
         {/* Featured Article */}
         <div className="bg-gradient-to-br from-accent-500/10 to-steel-500/10 border border-accent-500/20 rounded-xl p-6 mb-8">
           <span className="text-xs font-medium text-accent-400 uppercase tracking-wider">Featured</span>
-          <h2 className="text-2xl font-bold text-white mt-2 mb-3">What 40 Years of Computing Taught Us</h2>
+          <h2 className="text-2xl font-bold text-white mt-2 mb-3">What 40 Years of Computing Taught Our Founder</h2>
           <p className="text-gray-400 mb-4">
             From mainframes to AI agents: the pattern of technological evolution that shaped ServiceVision.
           </p>
@@ -243,8 +243,8 @@ function RetroLibrary({ articles, categories }: LibraryClientProps) {
         <div className="mb-6 rounded-2xl overflow-hidden" style={{ background: "linear-gradient(135deg, #1c1c1e, #2c2c2e)", boxShadow: "0 4px 20px rgba(0,0,0,0.3)" }}>
           <div className="p-5">
             <div className="text-xs font-semibold text-[#0a84ff] uppercase tracking-wider mb-2">Featured</div>
-            <h2 className="text-xl font-bold text-white mb-2">What 40 Years of Computing Taught Us</h2>
-            <p className="text-gray-400 text-sm mb-4">From mainframes to AI agents: the evolution that shaped us.</p>
+            <h2 className="text-xl font-bold text-white mb-2">What 40 Years of Computing Taught Our Founder</h2>
+            <p className="text-gray-400 text-sm mb-4">From mainframes to AI agents: the evolution that shaped our approach.</p>
             <Link
               href="/blog/what-40-years-of-computing-taught-us"
               className="inline-flex items-center text-[#0a84ff] text-sm font-medium"
