@@ -275,7 +275,7 @@ function RetroAbout() {
 
         {/* Footer Note */}
         <div className="text-center text-xs text-[#666d7d]">
-          <p>Last Updated: January 2026 | DBBuilder, Inc. | Seattle area</p>
+          <p>Last Updated: January 2026 | ServiceVision | Seattle area</p>
           <p className="mt-1">
             <Link href="/" className="text-blue-700 hover:underline">Home</Link>
             {" | "}
