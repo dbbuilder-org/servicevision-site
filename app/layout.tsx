@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EraFooter from "@/components/EraFooter";
 import EasterEgg from "@/components/EasterEgg";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
+import PlausibleAnalytics from "@/components/PlausibleAnalytics";
 import ReCaptchaProvider from "@/components/ReCaptchaProvider";
 import "./globals.css";
 
@@ -90,7 +90,7 @@ export default function RootLayout({
         <EasterEgg />
       </head>
       <body className="font-sans antialiased">
-        <GoogleAnalytics />
+        <PlausibleAnalytics />
         <ReCaptchaProvider>
           <Header />
           <main className="min-h-screen pb-14">{children}</main>

@@ -19,7 +19,7 @@ npm test         # Vitest (jsdom), tests in __tests__/
 - **Resend** — transactional email for contact form (`/api/contact`)
 - **React Email** — email templates in `/emails/`
 - **MDX** — blog posts in `/content/blog/`
-- **Vercel Analytics + GA4** — dual analytics
+- **Vercel Analytics + Plausible** — the group's self-hosted, cookieless Plausible at analytics.servicevision.io (no consent banner)
 
 ## Architecture
 
@@ -72,7 +72,7 @@ RESEND_FROM_EMAIL          Sender for contact emails (defaults to Resend's onboa
 CONTACT_EMAIL              Recipient for contact form submissions
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 RECAPTCHA_SECRET_KEY
-NEXT_PUBLIC_GA_MEASUREMENT_ID
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN   servicevisionai.com in Production only; Plausible loads only when it is set
 PEXELS_API_KEY             Image sourcing (Pexels API)
 ```
 
