@@ -257,7 +257,7 @@ function RetroPortfolio() {
                     </h1>
                     <div className="text-[11px] mb-4">
                       <span className="text-gray-600">Est.</span> <strong>2001</strong> |
-                      <span className="text-gray-600"> Location:</span> <strong>Seattle, WA</strong> |
+                      <span className="text-gray-600"> Location:</span> <strong>Seattle area</strong> |
                       <span className="text-gray-600"> Specialty:</span> <strong>AI + Enterprise Software</strong>
                     </div>
                     <div className="dotcom-blurb mb-4">

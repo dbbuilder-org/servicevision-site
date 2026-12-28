@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | ServiceVision AI",
   },
   description:
-    "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 180+ projects.",
+    "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 150+ projects.",
   keywords: ["AI solutions", "enterprise software", "LLM integration", "RAG", "AI agents", "legacy modernization", "systems integration", "software engineering"],
   authors: [{ name: "ServiceVision AI" }],
   metadataBase: new URL("https://servicevisionai.com"),
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     siteName: "ServiceVision AI",
     title: "ServiceVision AI - Enterprise Software & AI Solutions",
     description:
-      "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 180+ projects.",
+      "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 150+ projects.",
   },
   twitter: {
     card: "summary_large_image",
     title: "ServiceVision AI - Enterprise Software & AI Solutions",
     description:
-      "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 180+ projects.",
+      "Full-lifecycle software engineering meets AI. From system design to scale—LLM integration, RAG, AI agents, and legacy modernization. 25 years, 150+ projects.",
   },
 };
 
@@ -64,7 +64,7 @@ const SVC_SCHEMA = {
       name: 'ServiceVision AI',
       alternateName: 'ServiceVision',
       url: 'https://servicevisionai.com',
-      description: 'Full-lifecycle software engineering meets AI. LLM integration, RAG, AI agents, legacy modernization. 25 years, 180+ projects.',
+      description: 'Full-lifecycle software engineering meets AI. LLM integration, RAG, AI agents, legacy modernization. 25 years, 150+ projects.',
       areaServed: 'US',
       knowsAbout: ['AI solutions', 'LLM integration', 'RAG', 'legacy modernization', 'fractional CTO', 'HIPAA', 'PCI DSS', 'FERPA'],
       parentOrganization: { '@type': 'Organization', '@id': 'https://www.dbbuilder.ai/#organization' },

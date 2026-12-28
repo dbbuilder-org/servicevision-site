@@ -888,7 +888,7 @@ export default function AIPage() {
               </h2>
 
               <p className="text-gray-400 mb-4">
-                Full-lifecycle software engineering from first whiteboard sketch to production at scale—180+ projects over 25 years.
+                Full-lifecycle software engineering from first whiteboard sketch to production at scale—150+ projects over 25 years.
               </p>
 
               <div className="flex flex-wrap gap-x-1 gap-y-1 text-sm mb-4">
@@ -918,7 +918,7 @@ export default function AIPage() {
                 <div className="space-y-6 text-gray-400 animate-in fade-in duration-200">
                   <p>
                     <span className="text-white font-medium">System design through Product 1.0.</span> From
-                    architecture to prototype to production—we've done it 180+ times.
+                    architecture to prototype to production—we've done it 150+ times.
                     We build solutions that work today and scale tomorrow.
                   </p>
 
@@ -1115,7 +1115,7 @@ export default function AIPage() {
 
               <p className="text-gray-400 mb-4">
                 We partner with industry-leading platforms to build production-ready solutions.
-                These are the tools we recommend and have deep expertise with—battle-tested across 180+ projects.
+                These are the tools we recommend and have deep expertise with—battle-tested across 150+ projects.
               </p>
 
               <button

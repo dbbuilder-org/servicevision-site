@@ -132,7 +132,7 @@ const gameResponsePool = [
   "25 years of shipping software. 25 years of Easter eggs. It's tradition.",
   "AI can write code, but can it beat our Asteroids high score? Doubtful.",
   "Work hard, play hard. That's the ServiceVision way since 2001.",
-  "Our Seattle office has a leaderboard. Just saying.",
+  "Our Seattle-area office has a leaderboard. Just saying.",
   "Remember: A strange game. The only winning move is to play.",
   "Fine, don't play. But you're missing out on some quality procrastination.",
   "We've hidden games in enterprise software since before it was cool.",

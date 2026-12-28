@@ -223,7 +223,7 @@ function ModernContact() {
               info@servicevision.io
             </a>
             <span className="hidden sm:inline text-gray-400">•</span>
-            <span>Seattle, WA</span>
+            <span>Seattle area</span>
           </div>
         </div>
       </div>
