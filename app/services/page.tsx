@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import EraToggle from "@/components/EraToggle";
 import HoneypotField from "@/components/HoneypotField";
+import { getRecaptchaToken, preloadRecaptcha } from "@/lib/recaptcha-client";
 
 const services = [
   {
@@ -387,6 +388,7 @@ function RetroServices() {
   };
 
   const handleFinish = () => {
+    preloadRecaptcha();
     setShowModal(true);
   };
 
@@ -396,6 +398,7 @@ function RetroServices() {
     setIsSubmitting(true);
     setSubmitError("");
     try {
+      const recaptchaToken = await getRecaptchaToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -403,6 +406,7 @@ function RetroServices() {
           name: "Services Wizard Inquiry",
           email: formData.email,
           message: `What can we help you deliver?\n\n${formData.message}`,
+          recaptchaToken,
           hp_extra: honeypotRef.current?.value ?? "",
         }),
       });

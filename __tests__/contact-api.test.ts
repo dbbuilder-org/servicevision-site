@@ -27,7 +27,7 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
-      json: () => Promise.resolve({ success: true, score: 0.9 }),
+      json: () => Promise.resolve({ success: true, score: 0.9, action: "contact" }),
     })
   );
 });
@@ -61,11 +61,11 @@ describe("POST /api/contact", () => {
 
   describe("reCAPTCHA", () => {
     it("returns 400 when reCAPTCHA score is too low", async () => {
-      process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue({
-          json: () => Promise.resolve({ success: true, score: 0.2 }),
+          json: () => Promise.resolve({ success: true, score: 0.2, action: "contact" }),
         })
       );
 
@@ -74,13 +74,74 @@ describe("POST /api/contact", () => {
       );
       expect(res.status).toBe(400);
       const body = await res.json();
-      expect(body.error).toMatch(/recaptcha/i);
+      expect(body.error).toMatch(/came from a person/i);
 
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("refuses a message with no token once the secret is configured", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+      const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }));
+      expect(res.status).toBe(400);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(mockSend).not.toHaveBeenCalled();
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("refuses a token issued for another action", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          json: () => Promise.resolve({ success: true, score: 0.9, action: "login" }),
+        })
+      );
+      const res = await POST(
+        makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "t" })
+      );
+      expect(res.status).toBe(400);
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("refuses a v2-style answer with no score", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({ json: () => Promise.resolve({ success: true }) })
+      );
+      const res = await POST(
+        makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "t" })
+      );
+      expect(res.status).toBe(400);
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("refuses the message when Google can't be reached", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")));
+      const res = await POST(
+        makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "t" })
+      );
+      expect(res.status).toBe(400);
+      expect(mockSend).not.toHaveBeenCalled();
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("accepts a good token and sends the message", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
+      const res = await POST(
+        makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "good" })
+      );
+      expect(res.status).toBe(200);
+      expect(mockSend).toHaveBeenCalled();
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
     });
 
     it("skips reCAPTCHA when no secret key is configured", async () => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
 
       const res = await POST(
@@ -92,7 +153,7 @@ describe("POST /api/contact", () => {
 
   describe("successful submission", () => {
     beforeEach(() => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       mockSend.mockResolvedValue({ data: { id: "msg_123" }, error: null });
     });
 
@@ -133,7 +194,7 @@ describe("POST /api/contact", () => {
 
   describe("subject line formatting", () => {
     beforeEach(() => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
     });
 
@@ -156,7 +217,7 @@ describe("POST /api/contact", () => {
 
   describe("optional fields passed through", () => {
     beforeEach(() => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
     });
 
@@ -179,7 +240,7 @@ describe("POST /api/contact", () => {
 
   describe("resend errors", () => {
     beforeEach(() => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
     });
 
     it("returns 500 when resend returns an error", async () => {
@@ -193,7 +254,7 @@ describe("POST /api/contact", () => {
 
   describe("spam guards", () => {
     beforeEach(() => {
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       mockSend.mockResolvedValue({ data: { id: "msg_1" }, error: null });
     });
 
@@ -255,7 +316,7 @@ describe("POST /api/contact", () => {
     });
 
     it("doesn't count messages that fail reCAPTCHA", async () => {
-      process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue({ json: () => Promise.resolve({ success: false }) })
@@ -263,22 +324,22 @@ describe("POST /api/contact", () => {
       for (let i = 0; i < 6; i++) {
         await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "expired" }));
       }
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
       const res = await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi" }));
       expect(res.status).toBe(200);
     });
 
     it("URL-encodes the reCAPTCHA token sent to Google", async () => {
-      process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
       const fetchMock = vi.fn().mockResolvedValue({
-        json: () => Promise.resolve({ success: true, score: 0.9 }),
+        json: () => Promise.resolve({ success: true, score: 0.9, action: "contact" }),
       });
       vi.stubGlobal("fetch", fetchMock);
       await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "a&secret=x" }));
       const sent = new URLSearchParams(String(fetchMock.mock.calls[0][1].body));
       expect(sent.get("response")).toBe("a&secret=x");
       expect(sent.getAll("secret")).toEqual(["test-secret"]);
-      delete process.env.RECAPTCHA_SECRET_KEY;
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
     });
   });
 });
