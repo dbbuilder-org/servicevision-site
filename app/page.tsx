@@ -481,7 +481,7 @@ export default function Home() {
 
             {/* Parent attribution */}
             <p className="text-xs sm:text-sm text-gray-400 font-mono mb-8">
-              <span className="text-accent-400">&gt;</span> A division of the DBBuilder constellation by Vision Companies
+              <span className="text-accent-400">&gt;</span> One of the Vision Companies
             </p>
 
             {/* Terminal Window - Shows rotating questions */}

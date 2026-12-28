@@ -67,7 +67,6 @@ const SVC_SCHEMA = {
       description: 'Full-lifecycle software engineering meets AI. LLM integration, RAG, AI agents, legacy modernization. 25 years, 150+ projects.',
       areaServed: 'US',
       knowsAbout: ['AI solutions', 'LLM integration', 'RAG', 'legacy modernization', 'fractional CTO', 'HIPAA', 'PCI DSS', 'FERPA'],
-      parentOrganization: { '@type': 'Organization', '@id': 'https://www.dbbuilder.ai/#organization' },
     },
     {
       '@type': 'WebSite',

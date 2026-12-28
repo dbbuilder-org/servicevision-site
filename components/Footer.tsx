@@ -84,10 +84,10 @@ export default function Footer() {
             built on the Vision Data Platform
           </p>
           <p className="text-xs text-gray-400 font-mono">
-            &copy; {new Date().getFullYear()} ServiceVision
+            &copy; {new Date().getFullYear()} DBBuilder, Inc., doing business as ServiceVision
           </p>
           <p className="mt-1 text-[11px] text-gray-400 font-mono">
-            A division of the DBBuilder constellation by Vision Companies
+            One of the Vision Companies
           </p>
         </div>
       </div>
@@ -225,10 +225,10 @@ export default function Footer() {
           <div className="flex flex-row items-center justify-between gap-4">
             <div>
               <p className="text-sm text-gray-400 font-mono">
-                &copy; {new Date().getFullYear()} ServiceVision. All rights reserved.
+                &copy; {new Date().getFullYear()} DBBuilder, Inc., doing business as ServiceVision. All rights reserved.
               </p>
               <p className="mt-1 text-xs text-gray-400 font-mono">
-                A division of the DBBuilder constellation by Vision Companies &middot; Est. 2001 &middot; 25 years
+                One of the Vision Companies &middot; Est. 2001 &middot; 25 years
               </p>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-400 font-mono">
