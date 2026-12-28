@@ -40,4 +40,49 @@ describe("recaptcha-client", () => {
     document.head.querySelector("script")!.dispatchEvent(new Event("error"));
     await expect(pending).rejects.toThrow(/spam check couldn't load/);
   });
+
+  it("gives up after 10 seconds if Google never answers, and tries again on the next submit", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubEnv("NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY", "site-key-1");
+      const { getRecaptchaToken } = await import("@/lib/recaptcha-client");
+
+      const first = getRecaptchaToken();
+      const firstResult = expect(first).rejects.toThrow(/spam check couldn't load/);
+      await vi.advanceTimersByTimeAsync(10_000);
+      await firstResult;
+
+      // The cache was cleared, so a second submit adds a fresh script
+      const second = getRecaptchaToken();
+      const scripts = document.head.querySelectorAll("script");
+      expect(scripts).toHaveLength(2);
+      (window as unknown as { grecaptcha: unknown }).grecaptcha = {
+        ready: (cb: () => void) => cb(),
+        execute: vi.fn().mockResolvedValue("token-2"),
+      };
+      scripts[1].dispatchEvent(new Event("load"));
+      await expect(second).resolves.toBe("token-2");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("gives up if execute never settles", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubEnv("NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY", "site-key-1");
+      const { getRecaptchaToken } = await import("@/lib/recaptcha-client");
+      const pending = getRecaptchaToken();
+      (window as unknown as { grecaptcha: unknown }).grecaptcha = {
+        ready: (cb: () => void) => cb(),
+        execute: () => new Promise<string>(() => {}),
+      };
+      document.head.querySelector("script")!.dispatchEvent(new Event("load"));
+      const result = expect(pending).rejects.toThrow(/spam check couldn't load/);
+      await vi.advanceTimersByTimeAsync(10_000);
+      await result;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

@@ -2,13 +2,10 @@
 import { RECAPTCHA_ACTION } from "./recaptcha-client";
 
 export const RECAPTCHA_MIN_SCORE = 0.5;
+// The production site only; www redirects to the apex before any form loads
+export const RECAPTCHA_HOSTNAMES = ["servicevisionai.com"];
 
-/** True when the server must see a valid token: the v3 secret is configured. */
-export function recaptchaRequired(): boolean {
-  return Boolean(process.env.RECAPTCHA_V3_SECRET_KEY);
-}
-
-/** Asks Google whether the token is a real, recent v3 token for our action with a human-like score. */
+/** Asks Google whether the token is a real, recent v3 token from our site, for our action, with a human-like score. */
 export async function verifyRecaptchaToken(token: unknown): Promise<boolean> {
   const secret = process.env.RECAPTCHA_V3_SECRET_KEY;
   if (!secret) return true;
@@ -19,11 +16,13 @@ export async function verifyRecaptchaToken(token: unknown): Promise<boolean> {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(5000),
     });
     const data = await response.json();
     return (
       data.success === true &&
       data.action === RECAPTCHA_ACTION &&
+      RECAPTCHA_HOSTNAMES.includes(data.hostname) &&
       typeof data.score === "number" &&
       data.score >= RECAPTCHA_MIN_SCORE
     );

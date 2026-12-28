@@ -27,7 +27,7 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
-      json: () => Promise.resolve({ success: true, score: 0.9, action: "contact" }),
+      json: () => Promise.resolve({ success: true, score: 0.9, action: "contact", hostname: "servicevisionai.com" }),
     })
   );
 });
@@ -65,7 +65,7 @@ describe("POST /api/contact", () => {
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue({
-          json: () => Promise.resolve({ success: true, score: 0.2, action: "contact" }),
+          json: () => Promise.resolve({ success: true, score: 0.2, action: "contact", hostname: "servicevisionai.com" }),
         })
       );
 
@@ -95,7 +95,22 @@ describe("POST /api/contact", () => {
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue({
-          json: () => Promise.resolve({ success: true, score: 0.9, action: "login" }),
+          json: () => Promise.resolve({ success: true, score: 0.9, action: "login", hostname: "servicevisionai.com" }),
+        })
+      );
+      const res = await POST(
+        makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "t" })
+      );
+      expect(res.status).toBe(400);
+      delete process.env.RECAPTCHA_V3_SECRET_KEY;
+    });
+
+    it("refuses a token issued on another site", async () => {
+      process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          json: () => Promise.resolve({ success: true, score: 0.9, action: "contact", hostname: "evil.example" }),
         })
       );
       const res = await POST(
@@ -332,7 +347,7 @@ describe("POST /api/contact", () => {
     it("URL-encodes the reCAPTCHA token sent to Google", async () => {
       process.env.RECAPTCHA_V3_SECRET_KEY = "test-secret";
       const fetchMock = vi.fn().mockResolvedValue({
-        json: () => Promise.resolve({ success: true, score: 0.9, action: "contact" }),
+        json: () => Promise.resolve({ success: true, score: 0.9, action: "contact", hostname: "servicevisionai.com" }),
       });
       vi.stubGlobal("fetch", fetchMock);
       await POST(makeRequest({ name: "Jane", email: "a@b.com", message: "Hi", recaptchaToken: "a&secret=x" }));
