@@ -25,7 +25,7 @@ function ModernAbout() {
         {/* Stats Row */}
         <div className="grid grid-cols-2 gap-4">
           {[
-            { value: "25+", label: "Years" },
+            { value: "25", label: "Years" },
             { value: "150+", label: "Projects" },
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
@@ -203,7 +203,7 @@ function RetroAbout() {
               <tbody>
                 <tr className="border-b border-gray-200">
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Years in Business</td>
-                  <td className="py-3 px-4 text-[#003366] font-bold">25+</td>
+                  <td className="py-3 px-4 text-[#003366] font-bold">25</td>
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Projects Completed</td>
