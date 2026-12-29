@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getResend } from "@/lib/resend";
 import ContactEmail from "@/emails/ContactEmail";
+import { clientKey, isHoneypotFilled, isRateLimited, HONEYPOT_FIELD } from "@/lib/contact-guard";
 
 async function verifyRecaptcha(token: string): Promise<boolean> {
   const secretKey = process.env.RECAPTCHA_SECRET_KEY;
@@ -15,7 +16,7 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
     const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${secretKey}&response=${token}`,
+      body: new URLSearchParams({ secret: secretKey, response: token }),
     });
 
     const data = await response.json();
@@ -47,6 +48,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // A filled hidden field means a bot: report success and send nothing
+    if (isHoneypotFilled(body[HONEYPOT_FIELD])) {
+      console.warn("contact: hidden field filled, message dropped");
+      return NextResponse.json({ success: true });
+    }
+
     // Verify reCAPTCHA if token provided and secret key configured
     if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
       const isHuman = await verifyRecaptcha(recaptchaToken);
@@ -56,6 +63,14 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+    }
+
+    // Counted only once the message passes validation and reCAPTCHA
+    if (isRateLimited(clientKey(request))) {
+      return NextResponse.json(
+        { error: "Too many messages. Please wait a few minutes and try again." },
+        { status: 429 }
+      );
     }
 
     const resend = getResend();

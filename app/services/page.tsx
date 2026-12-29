@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import EraToggle from "@/components/EraToggle";
+import HoneypotField from "@/components/HoneypotField";
 
 const services = [
   {
@@ -315,7 +316,9 @@ function RetroServices() {
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({ message: "", email: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   // Easter egg states
   const [showStartMenu, setShowStartMenu] = useState(false);
@@ -391,6 +394,7 @@ function RetroServices() {
     if (!formData.email || !formData.message) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -399,14 +403,19 @@ function RetroServices() {
           name: "Services Wizard Inquiry",
           email: formData.email,
           message: `What can we help you deliver?\n\n${formData.message}`,
+          hp_extra: honeypotRef.current?.value ?? "",
         }),
       });
 
       if (response.ok) {
         setSubmitSuccess(true);
+      } else {
+        const data = await response.json().catch(() => ({}));
+        setSubmitError(data.error || "Your message couldn't be sent. Please try again.");
       }
     } catch (error) {
       console.error("Error submitting form:", error);
+      setSubmitError("Your message couldn't be sent. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -665,6 +674,14 @@ function RetroServices() {
                       />
                     </div>
                   </div>
+
+                  <HoneypotField ref={honeypotRef} />
+
+                  {submitError && (
+                    <p role="alert" className="win95-text mb-2" style={{ color: "#800000" }}>
+                      {submitError}
+                    </p>
+                  )}
 
                   <div className="win95-divider" />
 

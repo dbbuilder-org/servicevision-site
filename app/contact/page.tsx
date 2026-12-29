@@ -4,6 +4,7 @@ import { useState, FormEvent, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import Link from "next/link";
 import EraToggle from "@/components/EraToggle";
+import HoneypotField from "@/components/HoneypotField";
 
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
@@ -21,6 +22,7 @@ function ModernContact() {
   const [errorMessage, setErrorMessage] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   const handleRecaptchaChange = (token: string | null) => {
     setRecaptchaToken(token);
@@ -49,6 +51,7 @@ function ModernContact() {
           subject: formData.subject,
           message: formData.message,
           recaptchaToken: recaptchaToken || "",
+          hp_extra: honeypotRef.current?.value ?? "",
         }),
       });
 
@@ -98,6 +101,7 @@ function ModernContact() {
         ) : (
           /* Contact Form */
           <form onSubmit={handleSubmit} className="space-y-4">
+            <HoneypotField ref={honeypotRef} />
             <div className="bg-[#111] border border-[#333] rounded-lg p-4 space-y-3">
               {/* To field - read only */}
               <div>
@@ -233,6 +237,7 @@ function ModernContact() {
 
 // AOL-style Retro Contact Form
 function RetroContact() {
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -262,6 +267,7 @@ function RetroContact() {
           subject: formData.subject,
           message: formData.message,
           recaptchaToken: "",
+          hp_extra: honeypotRef.current?.value ?? "",
         }),
       });
 
@@ -367,6 +373,7 @@ function RetroContact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-4">
+                <HoneypotField ref={honeypotRef} />
                 {/* Email Header Fields */}
                 <div className="space-y-2 mb-4">
                   <div className="flex items-center gap-2">
