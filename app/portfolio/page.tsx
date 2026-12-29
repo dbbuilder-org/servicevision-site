@@ -9,7 +9,6 @@ const featuredProjects = [
     name: "Remote2me",
     url: "https://remote2me.com",
     mood: "Professional",
-    friends: "2,847",
     description:
       "Secure remote desktop and access solution enabling seamless connectivity for distributed teams and IT administrators.",
     tech: ["Cloud Infrastructure", "Security", "Real-time"],
@@ -19,7 +18,6 @@ const featuredProjects = [
     name: "AnalyzeMyCloud",
     url: "https://analyzemycloud.com",
     mood: "Optimizing",
-    friends: "5,231",
     description:
       "Cloud cost optimization and infrastructure analysis platform helping businesses reduce spend and improve performance.",
     tech: ["AWS", "Azure", "GCP", "Analytics"],
@@ -29,7 +27,6 @@ const featuredProjects = [
     name: "FireProofApp",
     url: "https://fireproofapp.com",
     mood: "Compliant",
-    friends: "1,923",
     description:
       "Compliance and security documentation platform streamlining audit preparation and regulatory requirements.",
     tech: ["SOC 2", "HIPAA", "Automation"],
@@ -43,28 +40,28 @@ const ndaProjects = [
     industry: "Healthcare",
     type: "AI Integration",
     description: "Patient data analysis platform",
-    outcome: "40% reduction in processing time",
+    outcome: "Shorter processing times",
   },
   {
     id: "fintech_01",
     industry: "Financial Services",
     type: "Compliance",
     description: "Automated KYC/AML screening system",
-    outcome: "95% faster onboarding",
+    outcome: "Faster customer onboarding",
   },
   {
     id: "education_01",
     industry: "Education",
     type: "SaaS Platform",
     description: "Student info and payment processing for K-12",
-    outcome: "$50M+ processed annually",
+    outcome: "Payments processed for K-12 schools",
   },
   {
     id: "logistics_01",
     industry: "Logistics",
     type: "Predictive Analytics",
     description: "Route optimization and demand forecasting",
-    outcome: "18% cost reduction",
+    outcome: "Lower delivery costs",
   },
 ];
 
@@ -81,8 +78,7 @@ function ModernPortfolio() {
             Our Portfolio
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            25 years of delivering enterprise solutions. From startups to Fortune 500,
-            we build software that works.
+            25 years of delivering enterprise solutions. We build software that works.
           </p>
         </div>
 
@@ -91,7 +87,7 @@ function ModernPortfolio() {
           {[
             { label: "Years Experience", value: "25+" },
             { label: "Projects Completed", value: "150+" },
-            { label: "Client Satisfaction", value: "98%" },
+            { label: "Client Relationships", value: "Long-term" },
             { label: "Profit to Charity", value: "10%" },
           ].map((stat) => (
             <div
@@ -320,7 +316,6 @@ function RetroPortfolio() {
                       </div>
                       <div className="text-center">
                         <div className="dotcom-link font-bold text-[12px]">{project.name}</div>
-                        <div className="text-[10px] text-gray-500">{project.friends} users</div>
                         <div className="text-[10px] mt-1">
                           Mood: <em>{project.mood}</em>
                         </div>
@@ -424,8 +419,8 @@ function RetroPortfolio() {
                     <strong>150+</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Client Satisfaction:</span>
-                    <strong>98%</strong>
+                    <span>Client Relationships:</span>
+                    <strong>Long-term</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Profit to Charity:</span>
