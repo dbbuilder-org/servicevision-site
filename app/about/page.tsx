@@ -17,7 +17,7 @@ function ModernAbout() {
             About ServiceVision
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            25+ years of enterprise experience meets cutting-edge AI.
+            25 years of enterprise experience meets cutting-edge AI.
             Real people, extraordinary technology, measurable results.
           </p>
         </div>
@@ -25,7 +25,7 @@ function ModernAbout() {
         {/* Stats Row */}
         <div className="grid grid-cols-2 gap-4">
           {[
-            { value: "25+", label: "Years" },
+            { value: "25", label: "Years" },
             { value: "150+", label: "Projects" },
           ].map((stat) => (
             <div key={stat.label} className="bg-[#111] border border-[#222] rounded-xl text-center py-6">
@@ -175,7 +175,7 @@ function RetroAbout() {
 
             <p className="text-gray-700 mb-4 leading-relaxed" style={{ fontFamily: "Georgia, serif" }}>
               <strong>ServiceVision</strong> is a premier software development and technology consulting firm
-              headquartered in Seattle, Washington. For over two decades, we have been delivering
+              based in the Seattle area. For 25 years, we have been delivering
               enterprise-grade solutions to businesses of all sizes.
             </p>
 
@@ -203,7 +203,7 @@ function RetroAbout() {
               <tbody>
                 <tr className="border-b border-gray-200">
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Years in Business</td>
-                  <td className="py-3 px-4 text-[#003366] font-bold">25+</td>
+                  <td className="py-3 px-4 text-[#003366] font-bold">25</td>
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-3 px-4 bg-gray-50 font-semibold text-gray-700">Projects Completed</td>
@@ -274,8 +274,8 @@ function RetroAbout() {
         </div>
 
         {/* Footer Note */}
-        <div className="text-center text-xs text-gray-500">
-          <p>Last Updated: January 2026 | ServiceVision, Inc. | Seattle, WA</p>
+        <div className="text-center text-xs text-[#666d7d]">
+          <p>Last Updated: January 2026 | ServiceVision | Seattle area</p>
           <p className="mt-1">
             <Link href="/" className="text-blue-700 hover:underline">Home</Link>
             {" | "}

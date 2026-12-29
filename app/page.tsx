@@ -45,7 +45,6 @@ const capabilities = [
 
 const stats = [
   { label: "years_in_business", value: "25", desc: "Years in Business" },
-  { label: "businesses_served", value: "5000+", desc: "Businesses Served" },
   { label: "products_launched", value: "50+", desc: "Products Launched" },
   { label: "saas_platforms", value: "20+", desc: "SaaS Platforms Built" },
 ];
@@ -132,7 +131,7 @@ const gameResponsePool = [
   "25 years of shipping software. 25 years of Easter eggs. It's tradition.",
   "AI can write code, but can it beat our Asteroids high score? Doubtful.",
   "Work hard, play hard. That's the ServiceVision way since 2001.",
-  "Our Seattle office has a leaderboard. Just saying.",
+  "Our Seattle-area office has a leaderboard. Just saying.",
   "Remember: A strange game. The only winning move is to play.",
   "Fine, don't play. But you're missing out on some quality procrastination.",
   "We've hidden games in enterprise software since before it was cool.",
@@ -482,7 +481,7 @@ export default function Home() {
 
             {/* Parent attribution */}
             <p className="text-xs sm:text-sm text-gray-400 font-mono mb-8">
-              <span className="text-accent-400">&gt;</span> A division of the DBBuilder constellation by Vision Companies
+              <span className="text-accent-400">&gt;</span> One of the Vision Companies
             </p>
 
             {/* Terminal Window - Shows rotating questions */}
@@ -680,7 +679,7 @@ export default function Home() {
         {/* Stats - visible on initial load, pushes down as content expands */}
         <div className="relative py-8 border-t border-[#2a2a2a] mb-12">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+            <div className="grid grid-cols-3 gap-4 sm:gap-8">
               {stats.map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div className="text-3xl font-bold phosphor-text font-mono">{stat.value}</div>

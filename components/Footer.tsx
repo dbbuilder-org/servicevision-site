@@ -87,7 +87,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} ServiceVision
           </p>
           <p className="mt-1 text-[11px] text-gray-400 font-mono">
-            A division of the DBBuilder constellation by Vision Companies
+            One of the Vision Companies
           </p>
         </div>
       </div>
@@ -228,7 +228,7 @@ export default function Footer() {
                 &copy; {new Date().getFullYear()} ServiceVision. All rights reserved.
               </p>
               <p className="mt-1 text-xs text-gray-400 font-mono">
-                A division of the DBBuilder constellation by Vision Companies &middot; Est. 2001 &middot; 25 years
+                One of the Vision Companies &middot; Est. 2001 &middot; 25 years
               </p>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-400 font-mono">

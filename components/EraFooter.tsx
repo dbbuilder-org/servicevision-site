@@ -33,7 +33,7 @@ export default function EraFooter() {
           {/* Left: Tagline link */}
           <Link
             href="/blog/what-40-years-of-computing-taught-us"
-            aria-label="What 40 years of computing has taught us"
+            aria-label="What 40 years of computing taught our founder"
             className="font-mono text-xs sm:text-sm text-steel-400 hover:text-steel-300 transition-colors flex items-center gap-1.5"
           >
             <svg className="w-3 h-3 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -41,7 +41,7 @@ export default function EraFooter() {
               <polyline points="14 2 14 8 20 8" />
             </svg>
             <span className="lg:hidden whitespace-nowrap">40 years</span>
-            <span className="hidden lg:inline">What 40 years of computing has taught us</span>
+            <span className="hidden lg:inline">What 40 years of computing taught our founder</span>
           </Link>
 
           {/* Center: Era navigation */}

@@ -85,7 +85,7 @@ function ModernPortfolio() {
         {/* Stats Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           {[
-            { label: "Years Experience", value: "25+" },
+            { label: "Years Experience", value: "25" },
             { label: "Projects Completed", value: "150+" },
             { label: "Client Relationships", value: "Long-term" },
             { label: "Profit to Charity", value: "10%" },
@@ -257,7 +257,7 @@ function RetroPortfolio() {
                     </h1>
                     <div className="text-[11px] mb-4">
                       <span className="text-gray-600">Est.</span> <strong>2001</strong> |
-                      <span className="text-gray-600"> Location:</span> <strong>Seattle, WA</strong> |
+                      <span className="text-gray-600"> Location:</span> <strong>Seattle area</strong> |
                       <span className="text-gray-600"> Specialty:</span> <strong>AI + Enterprise Software</strong>
                     </div>
                     <div className="dotcom-blurb mb-4">
@@ -412,7 +412,7 @@ function RetroPortfolio() {
                 <div className="space-y-2 text-[11px]">
                   <div className="flex justify-between">
                     <span>Years Experience:</span>
-                    <strong>25+</strong>
+                    <strong>25</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Projects Completed:</span>
