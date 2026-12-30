@@ -2,31 +2,7 @@ import { NextResponse } from "next/server";
 import { getResend } from "@/lib/resend";
 import ContactEmail from "@/emails/ContactEmail";
 import { clientKey, isHoneypotFilled, isRateLimited, HONEYPOT_FIELD } from "@/lib/contact-guard";
-
-async function verifyRecaptcha(token: string): Promise<boolean> {
-  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
-
-  // If no secret key configured, skip verification
-  if (!secretKey) {
-    console.log("reCAPTCHA secret key not configured, skipping verification");
-    return true;
-  }
-
-  try {
-    const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ secret: secretKey, response: token }),
-    });
-
-    const data = await response.json();
-    // Accept if score is 0.5 or higher (default threshold)
-    return data.success && (data.score === undefined || data.score >= 0.5);
-  } catch (error) {
-    console.error("reCAPTCHA verification error:", error);
-    return false;
-  }
-}
+import { verifyRecaptchaToken } from "@/lib/recaptcha-verify";
 
 export async function POST(request: Request) {
   try {
@@ -54,15 +30,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true });
     }
 
-    // Verify reCAPTCHA if token provided and secret key configured
-    if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
-      const isHuman = await verifyRecaptcha(recaptchaToken);
-      if (!isHuman) {
-        return NextResponse.json(
-          { error: "reCAPTCHA verification failed. Please try again." },
-          { status: 400 }
-        );
-      }
+    // Invisible reCAPTCHA v3: once the secret is configured, every message needs a valid token
+    if (!(await verifyRecaptchaToken(recaptchaToken))) {
+      return NextResponse.json(
+        { error: "We couldn't confirm this message came from a person. Please try again." },
+        { status: 400 }
+      );
     }
 
     // Counted only once the message passes validation and reCAPTCHA

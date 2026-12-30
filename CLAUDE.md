@@ -32,7 +32,7 @@ All pages use Next.js App Router under `app/`. Most pages are server components;
 | `/` | Home — terminal-style landing, client component |
 | `/ai` | AI capabilities showcase with embedded chat |
 | `/api/ai-chat` | Returns one JSON reply (no streaming); uses conversation history |
-| `/api/contact` | Checks reCAPTCHA when a token is sent, emails via Resend |
+| `/api/contact` | Requires an invisible reCAPTCHA v3 token once the v3 secret is set, emails via Resend |
 | `/blog/[slug]` | MDX blog posts, frontmatter via gray-matter |
 
 ### Design System
@@ -59,7 +59,7 @@ Era state appears to be local to these components; check `EraToggle` for the sou
 
 ### Contact Form (`/api/contact`)
 
-- reCAPTCHA is verified only when the request carries a token and `RECAPTCHA_SECRET_KEY` is set. The retro contact form and the services wizard send no token, so they skip it
+- Invisible reCAPTCHA v3 (`lib/recaptcha-client.ts`, `lib/recaptcha-verify.ts`): every form gets a token on submit (action `contact`). Once `RECAPTCHA_V3_SECRET_KEY` is set, the server refuses any message without a valid token (score 0.5 or more, action `contact`), and also when Google can't be reached
 - Email sent via Resend to `CONTACT_EMAIL` env var
 - No confirmation email goes to the submitter
 
@@ -70,8 +70,8 @@ ANTHROPIC_API_KEY          Claude API
 RESEND_API_KEY             Transactional email
 RESEND_FROM_EMAIL          Sender for contact emails (defaults to Resend's onboarding address)
 CONTACT_EMAIL              Recipient for contact form submissions
-NEXT_PUBLIC_RECAPTCHA_SITE_KEY
-RECAPTCHA_SECRET_KEY
+NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY   reCAPTCHA v3 site key (the old v2 NEXT_PUBLIC_RECAPTCHA_SITE_KEY is no longer read)
+RECAPTCHA_V3_SECRET_KEY            reCAPTCHA v3 secret (the old v2 RECAPTCHA_SECRET_KEY is no longer read)
 NEXT_PUBLIC_GA_MEASUREMENT_ID
 PEXELS_API_KEY             Image sourcing (Pexels API)
 ```

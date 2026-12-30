@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { getRecaptchaToken } from "@/lib/recaptcha-client";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -17,12 +18,13 @@ export default function ContactForm() {
     setErrorMessage("");
 
     try {
+      const recaptchaToken = await getRecaptchaToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken }),
       });
 
       const data = await response.json();

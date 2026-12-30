@@ -1,12 +1,10 @@
 "use client";
 
-import { useState, FormEvent, useRef } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useState, FormEvent, useRef, useEffect } from "react";
 import Link from "next/link";
 import EraToggle from "@/components/EraToggle";
 import HoneypotField from "@/components/HoneypotField";
-
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+import { getRecaptchaToken, preloadRecaptcha } from "@/lib/recaptcha-client";
 
 // Modern Contact Form
 function ModernContact() {
@@ -20,26 +18,19 @@ function ModernContact() {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
-  const handleRecaptchaChange = (token: string | null) => {
-    setRecaptchaToken(token);
-  };
+  useEffect(() => {
+    preloadRecaptcha();
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("loading");
     setErrorMessage("");
 
-    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
-      setStatus("error");
-      setErrorMessage("Please complete the reCAPTCHA verification");
-      return;
-    }
-
     try {
+      const recaptchaToken = await getRecaptchaToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -50,7 +41,7 @@ function ModernContact() {
           company: formData.company,
           subject: formData.subject,
           message: formData.message,
-          recaptchaToken: recaptchaToken || "",
+          recaptchaToken,
           hp_extra: honeypotRef.current?.value ?? "",
         }),
       });
@@ -60,13 +51,9 @@ function ModernContact() {
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", company: "", subject: "", message: "" });
-      setRecaptchaToken(null);
-      recaptchaRef.current?.reset();
     } catch (error) {
       setStatus("error");
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong");
-      recaptchaRef.current?.reset();
-      setRecaptchaToken(null);
     }
   };
 
@@ -195,17 +182,8 @@ function ModernContact() {
               </div>
             )}
 
-            {/* reCAPTCHA + Submit */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-              {RECAPTCHA_SITE_KEY && (
-                <ReCAPTCHA
-                  ref={recaptchaRef}
-                  sitekey={RECAPTCHA_SITE_KEY}
-                  onChange={handleRecaptchaChange}
-                  theme="dark"
-                  size="compact"
-                />
-              )}
+            {/* Submit (invisible reCAPTCHA v3 runs on submit) */}
+            <div className="flex flex-col sm:flex-row items-center justify-end gap-3">
               <button
                 type="submit"
                 disabled={status === "loading"}
@@ -250,12 +228,17 @@ function RetroContact() {
   const [errorMessage, setErrorMessage] = useState("");
   const [showBuddyList, setShowBuddyList] = useState(true);
 
+  useEffect(() => {
+    preloadRecaptcha();
+  }, []);
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("loading");
     setErrorMessage("");
 
     try {
+      const recaptchaToken = await getRecaptchaToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -266,7 +249,7 @@ function RetroContact() {
           company: formData.company,
           subject: formData.subject,
           message: formData.message,
-          recaptchaToken: "",
+          recaptchaToken,
           hp_extra: honeypotRef.current?.value ?? "",
         }),
       });
